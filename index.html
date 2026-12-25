@@ -105,7 +105,7 @@ input[type=range]{flex:1;accent-color:#0a6fe0;height:32px}
 .ft header{display:flex;align-items:center;position:sticky;top:-6px;background:var(--bg);z-index:2;margin:0 -4px}.ft header b{flex:1;font-size:17px}
 .ft .gd{width:100%;border:1px solid var(--sep);background:var(--card);border-radius:12px;padding:12px;font-size:17px;margin:4px 0 10px}
 .ft p{margin:4px 2px 12px;color:var(--sec);font-size:15px}.rg{display:flex;gap:8px;flex-wrap:wrap}.rg .btn{flex:1}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c1c1ef2;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:88vw;text-align:center;font-size:15px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:light-dark(#1c1c1e,#48484a);color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:88vw;text-align:center;font-size:15px}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.gr .carte{display:flex}
 </style>
 
@@ -704,12 +704,23 @@ function dossier(key, R, f, o){
 }
 const affaire = D => D.meta.affaire || (ofRole(D,'def').length || D.mod === 'cadavre' ? 'DECOUVERTE DE CADAVRE' + ofRole(D,'def').map(p => ' - ' + nomCourt(p)).join('') : ofRole(D,'dis').length || D.mod === 'disp' ? 'DISPARITION' + ofRole(D,'dis').map(p => ' DE ' + nomCourt(p)).join('') : ofRole(D,'mec').length ? 'C/' + liste(ofRole(D,'mec').map(nomCourt)) : D.pers.length || D.mod === 'plainte' || D.mod === 'constat' ? 'C/X' : '');
 
+/* Copie d'un bloc : mêmes phrases, champs indépendants (« heure de l'observation 2 ») */
+const JET = /\[([^@:\]]+)([^\]]*)\]/g;
+const numerote = (x, n) => x.replace(JET, (m,l,r) => `[${l.trim().replace(/ \d+$/,'')} ${n}${r}]`);
+function copie(b, D){
+  const n = {...JSON.parse(JSON.stringify(b)), id:bloc('').id}; delete n.rep;
+  if (b.k === 'q') { n.q = n.r = ''; return n; }
+  const pris = JSON.stringify(D.blocks.map(x => x.x||'')) + JSON.stringify(Object.keys(D.fill||{}));
+  if (b.k === 'v') { n.n = 1 + Math.max(1, ...D.blocks.filter(x => x.v === b.v).map(x => x.n||1)); return n; }
+  if (b.k === 't' && /\[/.test(b.x)) { const l = [...b.x.matchAll(JET)].map(m => m[1].trim().replace(/ \d+$/,'')); let i = 2; while (l.some(t => pris.includes(`${t} ${i}`))) i++; n.x = numerote(b.x, i); }
+  return n;
+}
 /* Un bloc -> paragraphes */
 function paras(b, R, D){
   if (b.k === 't') return [{x:b.x, b:b.b, m:b.m}];
   if (b.k === 's') return [{sig:b.s}];
   if (b.k === 'q') return !b.q && !b.r ? [{choix:'Question et réponse', x:''}] : [{x:`Question : ${b.q||'…'}`, lit:true}, {x:`Réponse : « ${b.r||'…'} »`, lit:true}];
-  if (b.k === 'v') { const v = V[b.v]; return b.i == null ? [{choix:v.t, x:''}] : v.o[b.i][1].map((x,j) => ({x, b:v.b, m:j ? '' : v.m||''})); }
+  if (b.k === 'v') { const v = V[b.v]; return b.i == null ? [{choix:v.t, x:''}] : v.o[b.i][1].map((x,j) => ({x:b.n ? numerote(x, b.n) : x, b:v.b, m:j ? '' : v.m||''})); }
   if (b.k === 'f') { const l = ofRole(D,'mec'); if (!l.length) return [{choix:'Recherches FPR (ajoutez un mis en cause)', x:''}];
     return l.flatMap(p => { const r = b.r[p.id]; if (r === 'x') return []; const q = `${nomCourt(p)}${p.ddn ? ` ${p.sexe==='F'?'née':'né'} le ${dateF(p.ddn)}` : ''}`;
       if (!r) return [{choix:'Résultat FPR – ' + nomCourt(p), x:''}];
@@ -910,7 +921,7 @@ function odt(D, R, mode){
 }
 const nomFichier = (D, mode) => `${mode === 'pv' ? 'PV' : 'Texte'}_${(D.meta.num||'sans-numero').replace(/[^\w-]+/g,'-')}_${D.mod}_${D.meta.date}.odt`;
 const texteBrut = (D, R) => compile(D, R).map(c => c.sig ? `\n${c.sig.join('\t\t\t')}\n\n` : c.t).join('\n');
-return {lettres, heureL, jourL, dateF, anL, identite, nomCourt, ROLES, reglages, reglagesDemo, AUTO, segs, V, M, F, bloc, pers, dossier, affaire, paras, compile, manques, defOpt, GRADES, incipit, numero, lireInterPS, odt, nomFichier, texteBrut, auj, mnt, UP, SIG};
+return {lettres, heureL, jourL, dateF, anL, identite, nomCourt, ROLES, reglages, reglagesDemo, AUTO, segs, V, M, F, bloc, pers, dossier, affaire, paras, compile, manques, defOpt, GRADES, copie, numerote, incipit, numero, lireInterPS, odt, nomFichier, texteBrut, auj, mnt, UP, SIG};
 })();
 </script>
 <script>
@@ -980,7 +991,7 @@ function vBloc(b, i){
   if (b.k !== 's') h += PV.paras(b, R, d).filter(p => !p.choix).map(p => p.sig ? `<p style="text-align:right;color:var(--sec)">${PV.SIG[p.sig](R, d).slice(-1)}</p>` : `${p.m ? `<span class="mk">${H(p.m)}</span>` : ''}<p class="${p.b ? 'g' : ''}">${p.lit ? H(p.x) : sgH(PV.segs(p.x, R, d))}</p>`).join('');
   if (b.rep) h = `<span class="vt">Repris de la fiche, à replacer</span>` + h;
   if (!h) h = '<p style="color:var(--sec)">Rien n\'est inscrit au PV</p>';
-  const o = act === b.id ? `<div class="out">${b.k === 't' || b.k === 'q' ? `<button data-a="edit" data-b="${b.id}">Modifier</button>` : b.k === 'v' && b.i != null ? `<button data-a="libre" data-b="${b.id}">Modifier</button>` : ''}<button data-a="haut" data-b="${b.id}" aria-label="Monter">↑</button><button data-a="bas" data-b="${b.id}" aria-label="Descendre">↓</button><button data-a="formules" data-b="${b.id}">＋ Formule</button><button class="x" data-a="suppr" data-b="${b.id}">Supprimer</button></div>` : '';
+  const o = act === b.id ? `<div class="out">${b.k === 't' || b.k === 'q' ? `<button data-a="edit" data-b="${b.id}">Modifier</button>` : b.k === 'v' && b.i != null ? `<button data-a="libre" data-b="${b.id}">Modifier</button>` : ''}<button data-a="haut" data-b="${b.id}" aria-label="Monter">↑</button><button data-a="bas" data-b="${b.id}" aria-label="Descendre">↓</button>${b.k === 'f' ? '' : `<button data-a="dupl" data-b="${b.id}">Dupliquer</button>`}<button data-a="formules" data-b="${b.id}">＋ Formule</button><button class="x" data-a="suppr" data-b="${b.id}">Supprimer</button></div>` : '';
   return `<div class="bl${act === b.id ? ' act' : ''}${b.rep ? ' rep' : ''}" id="${b.id}" data-a="act" data-b="${b.id}">${h}${o}</div>`;
 }
 function vEditeur(){
@@ -1097,6 +1108,7 @@ function formules(apres){
   dess(); e.querySelector('#q').oninput = dess;
   e.querySelector('#lf').onclick = ev => { const b = ev.target.closest('[data-f]'); if (!b) return; const [i,j] = b.dataset.f.split('.').map(Number), d = D(); note();
     const nv = [].concat(F[i][1][j]).map(PV.bloc), deja = JSON.stringify(d.blocks) + JSON.stringify(d.fill);
+    nv.forEach(x => { if (x.k === 'v' && d.blocks.some(y => y.v === x.v)) x.n = 1 + Math.max(1, ...d.blocks.filter(y => y.v === x.v).map(y => y.n||1)); });
     nv.forEach(x => { if (x.x) x.x = x.x.replace(/\[([^@:\]]+)([^\]]*)\]/g, (m,l,r) => { let n = 2, c = l; while (deja.includes(`${c}${r}`)) c = `${l} ${n++}`; return `[${c}${r}]`; }); });
     ajoute(nv, apres); ferme(); };
 }
@@ -1164,7 +1176,7 @@ const A = {
   renonce:(v,e) => { note(); const l = D().blocks, b = l[bi(e.dataset.b)], n = V[b.v].ren, oui = b.i !== n; b.i = oui ? n : null; const f = l.find(x => x.v === 'avFin'); if (f && (oui || f.i === 2)) f.i = oui ? 2 : null; garde(); rendu(); },
   fpr:(v,e) => { note(); const b = D().blocks[bi(e.dataset.b)]; b.r[e.dataset.p] = v; garde(); rendu(); },
   edit:(v,e) => { mode = 'edit'; act = e.dataset.b; rendu(); const t = $('#edTxt') || $('#edQ'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); },
-  libre:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i], v0 = V[b.v], n = v0.o[b.i][1].map((x,j) => PV.bloc({k:'t', x, b:!!v0.b, m:j ? '' : v0.m||''})); if (!n.length) return; D().blocks.splice(i, 1, ...n); garde(); mode = 'edit'; act = n[0].id; rendu(); },
+  libre:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i], v0 = V[b.v], n = v0.o[b.i][1].map((x,j) => PV.bloc({k:'t', x:b.n ? PV.numerote(x, b.n) : x, b:!!v0.b, m:j ? '' : v0.m||''})); if (!n.length) return; D().blocks.splice(i, 1, ...n); garde(); mode = 'edit'; act = n[0].id; rendu(); },
   okEdit:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i], l = $('#edTxt').value.split('\n').map(x => x.trim()).filter(Boolean); b.m = $('#edM').value.trim().toUpperCase(); delete b.rep; mode = null; act = null; if (!l.length) D().blocks.splice(i, 1); else { b.x = l[0]; D().blocks.splice(i+1, 0, ...l.slice(1).map(x => PV.bloc({k:'t', x, b:false, m:''}))); } garde(); rendu(); },
   okQ:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i]; b.q = $('#edQ').value.trim().replace(/\s*\n\s*/g,' '); b.r = $('#edRp').value.trim().replace(/\s*\n\s*/g,' '); mode = null; act = null; if (v) { const n = PV.bloc({k:'q', q:'', r:''}); D().blocks.splice(i+1, 0, n); mode = 'edit'; act = n.id; } garde(); rendu(); if (v) { $('#edQ').focus(); document.getElementById(act).scrollIntoView({block:'center'}); } },
   question:() => { note(); const l = D().blocks, i = l.map(b => b.k).lastIndexOf('q'), n = PV.bloc({k:'q', q:'', r:''}); mode = 'edit'; ajoute([n], i >= 0 ? l[i].id : act); $('#edQ').focus(); },
@@ -1174,6 +1186,7 @@ const A = {
   sauvePV:() => { const d = D(); ferme(); sort(new TextEncoder().encode(JSON.stringify({redacpv:'pv', d})), PV.nomFichier(d, 'pv').replace('.odt', '.json'), 'application/json'); },
   gras:(v,e) => { const b = D().blocks[bi(e.dataset.b)]; b.x = $('#edTxt').value; b.b = !b.b; garde(); rendu(); },
   haut:(v,e) => bouge(e.dataset.b, -1), bas:(v,e) => bouge(e.dataset.b, 1), suppr:(v,e) => { note(); D().blocks.splice(bi(e.dataset.b), 1); act = null; garde(); rendu(); toast('Supprimé. « Annuler » pour revenir'); },
+  dupl:(v,e) => { note(); const l = D().blocks, i = bi(e.dataset.b), n = PV.copie(l[i], D()); l.splice(i+1, 0, n); act = n.id; garde(); rendu(); document.getElementById(n.id).scrollIntoView({block:'center'}); toast('Copie ajoutée en dessous'); },
   formules:(v,e) => formules(e.dataset.b), para:() => { note(); const n = PV.bloc({k:'t', x:'', b:false, m:''}); mode = 'edit'; ajoute([n]); $('#edTxt').focus(); },
   persAdd:v => { note(); if (sous === 'pers') { D().pers.push(PV.pers(v)); garde(); rendu(); } else fPers(v); }, persX:v => { note(); D().pers.splice(v, 1); garde(); rendu(); },
   eqAdd:() => fEq(a => { note(); const d = D(); d.meta.equipe = ''; if (!d.eq.some(x => cl(x.n) === cl(a.n))) d.eq.push(a); memorise(); }),
