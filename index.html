@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rédac PV</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rédac PV"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--sec:light-dark(#66666c,#a0a0a7);--sep:light-dark(#d9d9de,#38383a);--acc:light-dark(#0066dd,#3b9bff);--fill:light-dark(#e6e6eb,#2c2c2e);--ora:light-dark(#a84d00,#ffb14d);--orab:light-dark(#ffedd6,#3d2a10);--vert:light-dark(#1b7a35,#4cd471);--rouge:light-dark(#c9241a,#ff6a60);--blub:light-dark(#e3efff,#10294a);--table:light-dark(#d4d4da,#141416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.demo{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:center;padding:10px 16px;font-size:13px;color:var(--sec);border-bottom:1px solid var(--sep);background:var(--card)}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{flex:1 1 auto;min-height:32px;padding:4px 12px;border-radius:7px;font-size:14px;line-height:1.2;white-space:nowrap}
+.seg button.on{background:light-dark(#fff,#636366);box-shadow:0 1px 3px #0003;font-weight:600}
+#cadre{margin:0 auto}
+.app{display:flex;flex-direction:column;background:var(--bg);position:relative}
+.tel .app{min-height:calc(100dvh - 60px)}
+.tel.large #cadre{width:402px;margin:24px auto;border:10px solid light-dark(#1c1c1e,#48484a);border-radius:48px;overflow:hidden}
+.tel.large .app{height:780px;min-height:0;overflow:hidden}.tel.large .vues{overflow:auto;flex:1}
+.pc .app{height:760px;border-top:1px solid var(--sep)}
+.pc.zoom #cadre{overflow-x:auto}
+.barre{display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:52px}
+.barre b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel .barre{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--sep)}
+.pc .barre{background:var(--card);border-bottom:1px solid var(--sep)}
+.lien{color:var(--acc);min-height:44px;padding:0 6px}
+.btn{min-height:44px;padding:9px 16px;border-radius:11px;background:var(--fill);color:var(--acc);font-weight:600}
+.btn.p{background:light-dark(#0066dd,#0a6fe0);color:#fff}.btn.s{min-height:36px;padding:5px 12px;font-size:14px}.btn.l{width:100%}
+.vues{flex:1;min-height:0}
+.pc .vues{display:grid;grid-template-columns:230px minmax(0,1fr) 470px;overflow:hidden}
+.pc .vue{overflow:auto;height:100%}.pc #vNav{border-right:1px solid var(--sep);padding:12px 10px}
+.pc #vApercu{border-left:1px solid var(--sep);background:var(--table)}
+.pc.seul .vues{grid-template-columns:230px minmax(0,1fr)}.pc.seul #vApercu{display:none}
+.tel .vue{display:none;padding-bottom:84px}.tel .vue.on{display:block}.tel #vNav{display:none!important}
+.in{max-width:760px;margin:0 auto;padding:12px 16px 28px}
+h1{font-size:30px;line-height:1.1;margin:8px 0 14px;letter-spacing:-.01em}
+h2{font-size:14px;font-weight:600;color:var(--sec);margin:22px 14px 7px}
+.carte{background:var(--card);border-radius:12px;overflow:hidden}
+.lg{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 14px;width:100%;text-align:left;position:relative}
+.lg+.lg::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:1px solid var(--sep)}
+.lg>span:first-of-type{flex:1}.lg small{display:block;color:var(--sec);font-size:13px;line-height:1.3}
+.lg .ic{flex:none!important;width:34px;height:34px;border-radius:9px;background:var(--blub);display:grid;place-items:center;font-size:18px}
+.lg .ic+span{flex:1}.lg .fl{color:var(--sec);flex:none}
+label.lg>span:first-of-type{flex:0 0 38%;font-size:15px}
+label.lg.h{flex-direction:column;align-items:stretch;gap:3px}label.lg.h>span:first-of-type{flex:none;font-size:13px;color:var(--sec)}
+label.lg input:not([type=checkbox]):not([type=range]),label.lg select,label.lg textarea{flex:1;width:100%;border:0;background:none;padding:6px 0;font-size:16px;outline:0}
+label.lg:focus-within{background:light-dark(#f4f8ff,#20242b)}
+label.lg:not(.h) input:not([type=checkbox]):not([type=range]),label.lg:not(.h) select{text-align:right;text-align-last:right}
+textarea{resize:vertical;line-height:1.4}::placeholder{color:light-dark(#8e8e93,#7d7d83)}
+.sw{appearance:none;width:50px;height:30px;border-radius:15px;background:var(--fill);position:relative;flex:none;margin:0;transition:.2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:.2s}
+.sw:checked{background:#2a9d48}.sw:checked::after{left:22px}
+input[type=range]{flex:1;accent-color:#0a6fe0;height:32px}
+.tabs{position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--sep);z-index:5;padding-bottom:4px}
+.tel:not(.large) .tabs{position:fixed}
+.tabs button{flex:1;min-height:54px;font-size:12px;color:var(--sec);display:grid;place-items:center;align-content:center;gap:1px;position:relative}
+.tabs svg,.nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--acc);font-weight:600}.pc .tabs{display:none}
+.past{background:var(--ora);color:var(--card);border-radius:10px;font-size:12px;font-weight:700;padding:1px 6px}
+.tabs .past{position:absolute;top:4px;left:calc(50% + 8px)}
+.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;min-height:38px;padding:5px 10px;border-radius:8px;font-size:15px}
+.nav.on{background:light-dark(#d6e6ff,#17365f);font-weight:600}.nav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc #vNav h2{margin:16px 10px 4px}
+/* aperçu */
+#vApercu{overflow-x:hidden}
+.feuilles{padding:16px 12px;display:grid;gap:14px;justify-content:center;background:var(--table)}
+.tel #vApercu{background:var(--table)}
+.f{width:595px;height:842px;background:#fff;color:#000;position:relative;overflow:hidden;box-shadow:0 1px 8px #0003;line-height:1.14}
+.f .mg{position:absolute;top:28px;text-align:center;overflow-wrap:anywhere}.f .tr{position:absolute;bottom:40px;width:1px;background:#000}
+.f .cp{position:absolute;right:31px}.f .cp p,.f .mg p{margin:0}
+.f .ti{font-size:26px;font-weight:700;text-align:center;padding-top:22px}.f .nu{font-size:11px;font-weight:700;text-align:center;margin-bottom:54px!important}
+.f .hs{position:absolute;top:28px;left:31px;right:31px;font-size:9px;display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:2px}
+.f .sg{display:flex;justify-content:space-between;padding:7px 0 40px}.f .mm{position:absolute;font-weight:700;font-size:9.5px;text-align:center}
+.f mark{background:#ffe2b8;color:#7a3a00;padding:0 1px}
+</style>
+<div id="cadre"><div class="app">
+<div class="barre" id="barre"></div>
+<div class="vues"><nav class="vue" id="vNav"></nav><main class="vue" id="vMain"></main><section class="vue" id="vApercu" aria-label="Aperçu"></section></div>
+<div class="tabs" id="tabs"></div>
+</div></div>
+<style>
+.pg{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--orab);border-radius:12px;margin:12px 0}
+.pg.ok{background:light-dark(#dff5e4,#12331b)}.pg span{flex:1;font-size:15px}.pg b{display:block}
+.bl{padding:10px 14px;position:relative}.bl+.bl::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:1px solid var(--sep)}
+.bl.act{background:light-dark(#f4f8ff,#20242b)}.bl.rep{box-shadow:inset 4px 0 var(--ora)}
+.bl p{margin:0 0 5px;overflow-wrap:break-word}.bl p.g{font-weight:600}
+.bl .aide{font-size:13px;color:var(--sec);margin:0 0 7px}.bl .mk{font-size:13px;color:var(--sec);font-weight:600;display:block}
+.pill{display:inline;border-radius:6px;padding:2px 7px;background:var(--orab);color:var(--ora);font-weight:600;text-align:left;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
+.pill.v{background:var(--blub);color:var(--acc);font-weight:500}
+.var{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 7px}.var button{min-height:36px;padding:5px 12px;border-radius:9px;background:var(--fill);font-size:14px}
+.var button.on{background:light-dark(#0066dd,#0a6fe0);color:#fff;font-weight:600}
+.vt{font-size:14px;font-weight:600;color:var(--ora);display:block;margin-bottom:2px}.vt.ok{color:var(--sec)}
+.out{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.out button{min-height:38px;min-width:42px;padding:4px 10px;border-radius:9px;background:var(--fill);color:var(--acc);font-size:14px}.out .x{color:var(--rouge)}
+.bl textarea{width:100%;background:var(--card);border:1px solid var(--acc);border-radius:9px;padding:9px;min-height:92px;font-size:16px}
+.voile{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.pc .voile,.large .voile{align-items:center}
+.ft{background:var(--bg);width:100%;max-width:560px;max-height:88dvh;overscroll-behavior:contain;overflow:auto;border-radius:16px 16px 0 0;padding:6px 16px 22px}
+.pc .ft,.large .ft{border-radius:16px}
+.ft header{display:flex;align-items:center;position:sticky;top:-6px;background:var(--bg);z-index:2;margin:0 -4px}.ft header b{flex:1;font-size:17px}
+.ft .gd{width:100%;border:1px solid var(--sep);background:var(--card);border-radius:12px;padding:12px;font-size:17px;margin:4px 0 10px}
+.ft p{margin:4px 2px 12px;color:var(--sec);font-size:15px}.rg{display:flex;gap:8px;flex-wrap:wrap}.rg .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c1c1ef2;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:88vw;text-align:center;font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.gr .carte{display:flex}
+</style>
+
+<!--NATIF--><script>
+/* ================= Moteur PV : partagé par la web app et l'app PC ================= */
+const PV = (() => {
+const U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const DZ = {2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante',8:'quatre-vingt'};
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function lettres(n){
+  if (n < 20) return U[n];
+  if (n < 100) {
+    let d = Math.floor(n/10), u = n%10;
+    if (d === 7 || d === 9) { d--; u += 10; }
+    if (u === 0) return DZ[d] + (d === 8 ? 's' : '');
+    if ((u === 1 || u === 11) && d !== 8) return DZ[d] + ' et ' + U[u];
+    return DZ[d] + '-' + U[u];
+  }
+  const c = Math.floor(n/100), r = n%100;
+  return (c > 1 ? U[c] + ' cent' : 'cent') + (r ? ' ' + lettres(r) : '');
+}
+const fem = s => s.replace(/un$/, 'une');
+const p2 = n => String(n).padStart(2, '0');
+const anL = y => 'deux mil' + (y%1000 ? ' ' + lettres(y%1000) : '');
+const heureL = h => { if (!/^\d\d?:\d\d$/.test(h||'')) return ''; const [a,b] = h.split(':').map(Number);
+  return `${fem(lettres(a))} heure${a > 1 ? 's' : ''}${b ? ' ' + fem(lettres(b)) : ''}`; };
+const jourL = d => { const [,m,j] = d.split('-').map(Number); return `${j === 1 ? 'premier' : lettres(j)} ${MOIS[m-1]}`; };
+const dateF = d => /^\d{4}-\d\d-\d\d$/.test(d||'') ? d.split('-').reverse().join('/') : (d||'');
+const UP = s => (s||'').trim().toUpperCase();
+const liste = a => a.length < 2 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' et ' + a[a.length-1];
+
+const ROLES = {mec:'Mis en cause / contrôlé', vic:'Victime', tem:'Témoin', req:'Requérant', def:'Défunt', dis:'Personne disparue', aut:'Autre'};
+const nomCourt = p => `${p.sexe === 'F' ? 'Madame' : 'Monsieur'} ${p.xd ? 'X se disant ' : ''}${UP(p.nom)} ${(p.pre||'').trim()}`.trim();
+function identite(p){
+  let s = nomCourt(p);
+  if (p.ddn || p.ln) s += ` ${p.sexe === 'F' ? 'née' : 'né'}${p.ddn ? ' le ' + dateF(p.ddn) : ''}${p.ln ? ' à ' + p.ln.trim() : ''}`;
+  if (p.nat) s += `, de nationalité ${UP(p.nat)}`;
+  if (p.prof) s += `, ${UP(p.prof)}`;
+  if (p.adr) s += `, demeurant ${p.adr.trim()}`;
+  if (p.tel) s += `, téléphone : ${p.tel.trim()}`;
+  return s;
+}
+
+/* ---------- Réglages par défaut (valeurs fictives) ---------- */
+const reglages = () => ({
+  inst: "REPUBLIQUE FRANCAISE\nMINISTERE DE L'INTERIEUR\nDIRECTION GENERALE DE LA POLICE NATIONALE",
+  service: "COMMISSARIAT DE POLICE\nDE VILLE\nADRESSE\nTél :\nCode INSEE :",
+  titre: 'PROCES-VERBAL', code: '',
+  mOn: true, mL: 5.4, mTrait: true, mPv: true, mAff: true, mObj: true, mMent: true, mLibre: '',
+  police: 'Arial', taille: 10, tirets: 'espace', dossierExport: '',
+  red: {nom:'', rio:'', grade:'GARDIEN DE LA PAIX', qual:'APJ', service:'', res:''},
+  autorite: '', station: 'notre station directrice', indicatif: '', rio: false, equipe: []
+});
+const reglagesDemo = () => ({
+  inst: "REPUBLIQUE FRANCAISE\nMINISTERE DE L'INTERIEUR\nDIRECTION GENERALE DE LA POLICE NATIONALE",
+  service: "COMMISSARIAT DE POLICE\nDE VILLE-EXEMPLE\n1, RUE DE L'EXEMPLE\n00000 VILLE-EXEMPLE\nTél : 00 00 00 00 00\nCode INSEE : 00000",
+  titre: 'PROCES-VERBAL', code: '00000',
+  mOn: true, mL: 5.4, mTrait: true, mPv: true, mAff: true, mObj: true, mMent: true, mLibre: '',
+  police: 'Arial', taille: 10, tirets: 'espace',
+  red: {nom:'EXEMPLE Camille', rio:'0000001', grade:'GARDIEN DE LA PAIX', qual:'APJ', service:'au Service de Voie Publique', res:'VILLE-EXEMPLE'},
+  autorite: 'Monsieur MODELE Alain, Commissaire de Police, Officier de Police Judiciaire, Chef de la Circonscription de Police Nationale de VILLE-EXEMPLE',
+  station: 'notre station directrice', indicatif: 'BST 000', rio: false,
+  equipe: [{g:'Brigadier de Police', n:'DUPONT', r:'0000002'}, {g:'Gardien de la Paix', n:'DURAND', r:'0000003'}]
+});
+
+/* ---------- Champs automatiques ---------- */
+const plG = g => g.split(' ').map((w,i) => i ? w : w + 's').join(' ');
+function assistants(R, D){
+  if (D.meta.equipe) return D.meta.equipe;
+  const by = new Map();
+  D.eq.forEach(a => { const n = R.rio ? (a.r||a.n) : UP(a.n); if (!n) return; by.has(a.g) ? by.get(a.g).push(n) : by.set(a.g, [n]); });
+  return liste([...by].map(([g,n]) => n.length > 1 ? `des ${plG(g)} ${liste(n)}` : `du ${g} ${n[0]}`));
+}
+const ofRole = (D, r) => D.pers.filter(p => p.role === r && (p.nom||p.xd));
+const joinP = (D, r, f) => liste(ofRole(D, r).map(f));
+const nbA = D => D.meta.equipe ? 1 : D.eq.filter(a => a.n || a.r).length;
+const AUTO = {
+  autorite:{l:'Autorité hiérarchique', v:(R)=>R.autorite, go:'R.autorite'},
+  station:{l:'Station directrice', v:(R)=>R.station, go:'R.station'},
+  controle:{l:"Agissant sous le contrôle de", v:(R,D)=>R.red.qual === 'OPJ' ? '' : D.meta.opj ? `Agissant sous le contrôle de ${D.meta.opj}, Officier de Police Judiciaire` : '', go:'meta.opj', vide:R=>R.red.qual === 'OPJ'},
+  cloture:{l:'Clôture', v:(R,D)=>nbA(D) ? 'Dont procès-verbal que signent avec nous nos assistants' : 'Dont procès-verbal'},
+  indicatif:{l:'Indicatif', v:(R,D)=>D.meta.indicatif, go:'meta.indicatif'},
+  residence:{l:'Résidence', v:(R)=>R.red.res, go:'R.red.res'},
+  lieu:{l:'Lieu', v:(R,D)=>D.meta.lieu, go:'meta.lieu'},
+  infraction:{l:'Infraction', v:(R,D)=>D.meta.infraction.replace(/^\S(?=[a-zà-ÿ])/, c=>c.toLowerCase()), go:'meta.infraction'},
+  opj:{l:"OPJ avisé", v:(R,D)=>D.meta.opj, go:'meta.opj'},
+  assiste:{l:'Équipage', v:(R,D)=>{ const a = assistants(R,D); return a ? (D.meta.equipe ? `En équipage, ${a}` : `Assisté ${a} du service`) : ''; }, vide:true},
+  tenue:{l:'Tenue', v:(R,D)=>{ const n = D.meta.equipe ? 0 : nbA(D) + 1;
+    return n === 1 ? 'Revêtu de notre uniforme et porteur de nos insignes réglementaires' : `Tous${n > 1 && n < 11 ? ' ' + U[n] : ''} revêtus de nos uniformes et porteurs de nos insignes réglementaires`; }}
+};
+[['mec','Mis en cause'],['vic','Victime'],['tem','Témoin'],['req','Requérant'],['def','Défunt'],['dis','Personne disparue']].forEach(([r,l]) => {
+  AUTO[r] = {l, v:(R,D)=>joinP(D, r, nomCourt), go:'pers:'+r};
+  AUTO[r+'.id'] = {l:'Identité – '+l.toLowerCase(), v:(R,D)=>joinP(D, r, identite), go:'pers:'+r};
+});
+
+/* ---------- Champs dans le texte : {auto}  [libre]  [libre@h]  [libre:a|b] ---------- */
+const TOK = /\{([a-z]+(?:\.id)?)\}|\[([^\[\]]+)\]/g;
+function tok(raw){ const m = raw.match(/^([^@:|]+)(?:@([hdtm]))?(?::(.+\|.+))?$/); return m ? {l:m[1].trim(), t:m[2]||'', o:m[3] ? m[3].split('|') : null} : {l:raw, t:'', o:null}; }
+function segs(x, R, D){
+  const out = []; let i = 0, m; TOK.lastIndex = 0;
+  while ((m = TOK.exec(x))) {
+    if (m.index > i) out.push({s:x.slice(i, m.index)});
+    if (m[1]) { const a = AUTO[m[1]]; const v = a ? a.v(R, D) : ''; out.push(v ? {s:v, auto:m[1]} : a && (typeof a.vide === 'function' ? a.vide(R) : a.vide) ? {s:''} : {k:'auto', key:m[1], l:a ? a.l : m[1]}); }
+    else if (D.fill && D.fill[m[2]]) out.push({s:D.fill[m[2]], fill:m[2]});
+    else out.push({k:'lib', raw:m[2], ...tok(m[2])});
+    i = m.index + m[0].length;
+  }
+  if (i < x.length) out.push({s:x.slice(i)});
+  return out;
+}
+const plat = sg => sg.map(s => s.k ? `[${s.l}]` : s.s).join('');
+
+/* ---------- Variantes : rien n'est affirmé tant que le rédacteur n'a pas choisi ---------- */
+const V = {
+  origine:{t:"Origine de l'intervention", o:[
+    ['Requis', ["Sommes requis par {station} afin de [mission confiée], {lieu}", "Nous transportons sur les lieux, où étant à [heure d'arrivée@h]"]],
+    ["D'initiative", ["De passage {lieu}"]],
+    ['Témoin / passant', ["Sommes interpellés sur la voie publique par [qui nous sollicite], {lieu}, qui nous signale [faits signalés]"]]]},
+  patrouille:{t:'Patrouille', o:[
+    ['Portée', ["De patrouille portée à bord du véhicule sérigraphié ayant pour indicatif {indicatif}"]],
+    ['Pédestre', ["De patrouille pédestre sur le secteur de [secteur]"]],
+    ['Au service', ["Nous trouvant au service"]]]},
+  cadreci:{t:"Fondement du contrôle d'identité", b:true, o:[
+    ['Al. 1 à 6', ["Vu l'article 78-2, alinéas 1 à 6, du Code de Procédure Pénale"]],
+    ['Al. 7 – réquisitions', ["Agissant sur réquisitions écrites du procureur de la République en date du [date des réquisitions@d], dont nous sommes en possession", "Vu l'article 78-2, alinéa 7, du Code de Procédure Pénale"]],
+    ['Al. 8 – ordre public', ["Vu l'article 78-2, alinéa 8, du Code de Procédure Pénale"]],
+    ['Al. 9 – frontière', ["Vu l'article 78-2, alinéa 9, du Code de Procédure Pénale"]],
+    ['78-2-2', ["Agissant sur réquisitions écrites du procureur de la République en date du [date des réquisitions@d], dont nous sommes en possession", "Vu l'article 78-2-2 du Code de Procédure Pénale"]],
+    ['L. 812-2 1°', ["Vu l'article L. 812-2, 1°, du Code de l'Entrée et du Séjour des Étrangers et du Droit d'Asile"]]]},
+  palpation:{t:'Palpation de sécurité', o:[
+    ['Négative', ["Palpé par mesure de sécurité par un fonctionnaire du même sexe, l'individu n'est trouvé porteur d'aucun objet dangereux pour lui-même ou pour autrui"]],
+    ['Positive', ["Palpé par mesure de sécurité par un fonctionnaire du même sexe, l'individu est trouvé porteur de [objet découvert], [emplacement de l'objet]", "Interrogé sur cet objet, il nous déclare spontanément : « [déclaration sur l'objet@t] »", "Appréhendons [objet découvert] aux fins de remise ultérieure à l'Officier de Police Judiciaire"]],
+    ['Non effectuée', []]]},
+  menottage:{t:'Menottage', o:[
+    ['Oui', ["Vu l'article 803 du Code de Procédure Pénale, menottons l'individu, [motif du menottage:susceptible de prendre la fuite|dangereux pour autrui ou pour lui-même|vu son comportement violent]"]],
+    ['Non', ["L'individu étant calme et coopératif, décidons de ne pas procéder à son menottage"]]]},
+  identif:{t:"Justification de l'identité", o:[
+    ['Document', ["L'individu nous présente [document présenté], supportant sa photographie, au nom de {mec.id}"]],
+    ['Déclarée', ["Démuni de pièce d'identité, l'individu nous déclare verbalement se nommer {mec.id}"]],
+    ['Refus', ["Invité à décliner son identité, l'individu refuse de nous la communiquer"]]]},
+  opjavis:{t:'Avis OPJ', m:'AVIS O.P.J.', o:[
+    ['Présentation', ["Avisons des faits {opj}, Officier de Police Judiciaire, à [heure de l'avis OPJ@h], qui nous donne pour instruction de lui présenter l'individu dans les plus brefs délais et de rédiger le présent"]],
+    ['Rédaction seule', ["Avisons des faits {opj}, Officier de Police Judiciaire, à [heure de l'avis OPJ@h], qui nous prescrit la rédaction du présent"]],
+    ['Autres instructions', ["Avisons des faits {opj}, Officier de Police Judiciaire, à [heure de l'avis OPJ@h], qui nous donne pour instructions : [instructions reçues@t]"]]]},
+  retour:{t:'Retour au service', o:[
+    ['Sans incident', ["Faisons retour au service avec l'individu sans incident", "Présentons {mec} à l'Officier de Police Judiciaire à [heure de présentation à l'OPJ@h]"]],
+    ['Avec incident', ["Lors du retour au service, [incident survenu@t]", "Présentons {mec} à l'Officier de Police Judiciaire à [heure de présentation à l'OPJ@h]"]],
+    ['Sans interpellé', ["Faisons retour au service"]]]},
+  plainteV:{t:'Suites données par la victime', o:[
+    ['Souhaite déposer plainte', ["{vic} nous fait part de son souhait de déposer plainte et est invité(e) à se présenter au service à cette fin"]],
+    ['Se réserve le droit', ["{vic} se réserve le droit de déposer plainte"]],
+    ['Ne souhaite pas', ["{vic} nous déclare ne pas souhaiter déposer plainte"]]]},
+  pts:{t:'Police technique et scientifique', o:[
+    ['Avisée', ["Avisons le service de police technique et scientifique à [heure de l'avis PTS@h]", "Invitons les personnes présentes à préserver les traces et indices dans l'attente de son passage"]],
+    ['Sur place', ["Notons la présence de [agent de PTS] du service de police technique et scientifique"]],
+    ['Non sollicitée', []]]},
+  video:{t:'Vidéoprotection', o:[
+    ['Présente', ["Constatons la présence d'un dispositif de vidéoprotection, [emplacement des caméras], et invitons [responsable des images] à conserver les images dans l'attente d'une réquisition"]],
+    ['Absente', ["Constatons l'absence de dispositif de vidéoprotection exploitable"]]]},
+  titre:{t:'Titre de séjour', o:[
+    ['Aucun document', ["L'intéressé indique être dans l'impossibilité de présenter les documents sous couvert desquels il est autorisé à circuler ou à séjourner en France"]],
+    ['Titre expiré', ["L'intéressé nous présente [titre présenté], dont la validité a expiré le [date d'expiration@d]"]],
+    ['Titre valide', ["L'intéressé nous présente [titre présenté], valable jusqu'au [date de validité@d], et justifie de son droit au séjour"]]]},
+  accept:{t:'Conduite au service', o:[
+    ['Accepte', ["Invitons l'individu à nous suivre au service, ce qu'il accepte sans aucune réticence"]],
+    ['Contraint', ["Conduisons l'individu au service sous la contrainte, [motif de la contrainte]"]],
+    ['Laissé libre', ["L'intéressé est laissé libre de quitter les lieux à [heure de fin du contrôle@h]"]]]},
+  depalc:{t:"Dépistage de l'alcoolémie", o:[
+    ['Positif', ["Procédons au dépistage de l'imprégnation alcoolique par éthylotest, qui se révèle positif", "Informons immédiatement l'intéressé que ce résultat nécessite de procéder aux vérifications destinées à établir l'état alcoolique au moyen de l'éthylomètre du service"]],
+    ['Négatif', ["Procédons au dépistage de l'imprégnation alcoolique par éthylotest, qui se révèle négatif"]],
+    ['Refus', ["L'intéressé refuse de se soumettre au dépistage de l'imprégnation alcoolique", "L'informons que ce refus nécessite de procéder aux vérifications destinées à établir l'état alcoolique"]]]},
+  ethylo:{t:'Éthylomètre', m:'MENTION', o:[
+    ['Deux souffles', ["Soumettons {mec} à l'éthylomètre : au premier souffle, à [heure du 1er souffle@h], il est mesuré [taux 1er souffle] mg/L d'air expiré ; au second souffle, à [heure du 2nd souffle@h], il est mesuré [taux 2nd souffle] mg/L d'air expiré"]],
+    ['Non effectué', []]]},
+  ipm:{t:'Suite médicale', o:[
+    ['Non-admission', ["Conduisons {mec} à l'hôpital de [hôpital], où étant à [heure d'arrivée à l'hôpital@h]", "[médecin examinateur] procède à l'examen clinique de l'intéressé et nous remet un certificat de non-admission", "Plaçons l'intéressé en chambre de sûreté à [heure du placement@h] jusqu'à complet dégrisement"]],
+    ['Hospitalisé', ["Conduisons {mec} à l'hôpital de [hôpital], où il est admis à [heure d'admission@h]"]]]}
+};
+
+/* ---------- Syntaxe courte des modèles ----------
+   '@cle' variante · '@cle=n' variante déjà choisie · '*texte' gras · 'MARGE§texte' mention marginale
+   '#1' L'APJ · '#2' assistants + APJ · '#3' intéressé + APJ · '&fpr' mention FPR par personne · '&suite' */
+let uid = 1;
+function bloc(s){
+  const id = 'b' + (uid++) + Math.random().toString(36).slice(2,5);
+  if (typeof s === 'object') return {id, ...s};
+  if (s[0] === '@') { const [v,i] = s.slice(1).split('='); return {id, k:'v', v, i: i == null ? null : +i}; }
+  if (s[0] === '#') return {id, k:'s', s:+s[1]};
+  if (s === '&fpr') return {id, k:'f', r:{}};
+  let b = false, m = ''; const q = s.indexOf('§');
+  if (q > 0) { m = s.slice(0,q); s = s.slice(q+1); }
+  if (s[0] === '*') { b = true; s = s.slice(1); }
+  return {id, k:'t', x:s, b, m};
+}
+const DEBUT = ["Étant de service", "Agissant conformément aux instructions permanentes de {autorite}", "{assiste}", "{tenue}", "@patrouille"];
+const FIN = ["{cloture}", "#2"];
+const annexe = q => ["ANNEXE§De même suite", `Annexons au présent ${q}`, "Dont annexe", "#1"];
+const mention = q => ["MENTION§De même suite", q, "Dont mention", "#1"];
+
+/* f = fiche InterPS importée, ou {} si l'on part de zéro */
+const has = (v, alt) => v ? [].concat(v) : [].concat(alt);
+const constate = x => { x = x.trim().replace(/\.\s*$/,''); return /^(La|Le|Les|Un|Une|Des|Deux|Plusieurs|L(?=['’]))(?=[ '’])/.test(x) ? (/^Une? /.test(x) ? "Constatons qu'" : 'Constatons que ') + x[0].toLowerCase() + x.slice(1) : x; };
+const faitsF = (f, alt) => has(f.faits && f.faits.split('\n').filter(x => x.trim()).map(constate), alt);
+const M = {
+  interp:{n:'Interpellation en flagrant délit', d:'Vol, violences, dégradations, outrage…', g:'Interpellation', ic:'🚔', obj:'INTERPELLATION', b:f=>[...DEBUT, '@origine',
+    ...faitsF(f, "Constatons [constatations sur place@t]"), "Prenons attache avec la victime, {vic.id}", "La victime nous déclare : [déclarations de la victime@t]", '@cadre=0',
+    "INTERPELLATION§Interpellons l'individu à [heure d'interpellation@h] [lieu précis de l'interpellation], pour les faits de {infraction}", '@menottage','@palpation','@identif','@opjavis','@retour',...FIN,'&fpr'], roles:['mec','vic']},
+  recherche:{n:'Interpellation – personne recherchée', d:'Fiche FPR, mandat, décision judiciaire', g:'Interpellation', ic:'🔎', obj:'INTERPELLATION', b:f=>[...DEBUT, '@origine',
+    "Constatons la présence d'un individu connu de nos services comme faisant l'objet d'une fiche de recherche", "Agissant en vertu et pour l'exécution de la fiche n° [numéro de fiche], motif : [motif de la recherche], conduite à tenir : [conduite à tenir]", '@identif',
+    "INTERPELLATION§Interpellons {mec} à [heure d'interpellation@h] [lieu précis de l'interpellation]", '@menottage','@palpation','@opjavis','@retour',...FIN], roles:['mec']},
+  stup:{n:'Stupéfiants / numéraire', d:'Vendeur, usager, somme découverte', g:'Interpellation', ic:'💶', obj:'INTERPELLATION', b:f=>[...DEBUT,'@origine',
+    ...faitsF(f,"Constatons la présence d'un individu [signalement] qui [comportement observé@t]"), '@cadreci=0', "Procédons à son contrôle à [heure du contrôle@h], après avoir énoncé notre qualité",'@palpation',
+    "L'individu nous remet [produit ou somme remis@t]", "NUMERAIRE§La somme se décompose comme suit : [décompte des billets et pièces@t], soit un total de [total en euros] euros", '@cadre=0',
+    "INTERPELLATION§Interpellons l'individu à [heure d'interpellation@h] [lieu précis de l'interpellation], pour les faits de {infraction}", '@menottage','@identif',"Appréhendons [produit ou somme remis@t] aux fins de remise ultérieure à l'Officier de Police Judiciaire",'@opjavis','@retour',...FIN,'&fpr',...annexe("[éléments annexés], que nous remettons à l'Officier de Police Judiciaire")], roles:['mec']},
+  surv:{n:'Surveillance et interpellation', d:'Dispositif, exploitation vidéo, puis interpellation', g:'Interpellation', ic:'👁', obj:'SAISINE - INTERPELLATION', b:f=>[...DEBUT,'@origine',
+    "Prenons attache avec {tem.id}, qui nous déclare : [déclarations du témoin@t]", "Visionnons les images et constatons que [contenu des images@t]", '@cadre=0', "Mettons en place une surveillance discrète à [heure de début de surveillance@h], [emplacement du dispositif]",
+    "À [heure de l'observation@h], constatons que [faits observés@t]", "INTERPELLATION§Interpellons l'individu à [heure d'interpellation@h] [lieu précis de l'interpellation], pour les faits de {infraction}",'@menottage','@palpation','@identif','@opjavis','@retour',...FIN,'&fpr',...mention("Mentionnons remettre à l'Officier de Police Judiciaire une copie de la vidéo")], roles:['mec','tem']},
+  ctrl:{n:"Contrôle d'identité", d:'Art. 78-2 et suivants du CPP', g:'Contrôle', ic:'🪪', obj:"CONTROLE D'IDENTITE", b:f=>[...DEBUT,'@origine'+(f.type==='ci'?'=1':''),
+    ...has(f.motifs, []), ...has(f.elements, f.type==='ci' ? [] : "Constatons [comportement ou circonstances justifiant le contrôle@t]"), ...has(f.circ, []),
+    "Agissant sur l'ordre et sous la responsabilité de {opj}, Officier de Police Judiciaire", '@cadreci'+(f.ciIdx!=null?'='+f.ciIdx:''), "CONTROLE§Procédons à [heure du contrôle@h] au contrôle de l'identité de l'individu", ...(f.docs?.length ? f.docs.concat("L'intéressé se nomme {mec.id}") : ['@identif']), ...has(f.verif, []), '@palpation','@opjavis','@accept',...FIN,'&fpr'], roles:['mec']},
+  etr:{n:"Contrôle d'identité et du séjour", d:'CESEDA, retenue pour vérification', g:'Contrôle', ic:'🌍', obj:"CONTROLE D'IDENTITE ET DU SEJOUR", b:f=>[...DEBUT,'@origine'+(f.type==='ci'?'=1':''),
+    ...has(f.motifs, []), ...has(f.elements, f.type==='ci' ? [] : "Constatons [circonstances justifiant le contrôle@t]"), ...has(f.circ, []),
+    "Agissant sur l'ordre et sous la responsabilité de {opj}, Officier de Police Judiciaire", '@cadreci'+(f.ciIdx!=null?'='+f.ciIdx:''), "CONTROLE§Procédons à [heure du contrôle@h] au contrôle de l'identité de l'individu", ...(f.docs?.length ? f.docs.concat("L'intéressé se nomme {mec.id}") : ['@identif']), ...has(f.verif, []),
+    `SEJOUR§*Vu les articles L. 812-1 et L. 812-2${f.fondSej ? ", " + f.fondSej + "," : ""} du Code de l'Entrée et du Séjour des Étrangers et du Droit d'Asile`, "Procédons au contrôle des titres et documents autorisant cette personne à circuler et à séjourner sur le territoire national", ...has(f.sejour, '@titre'), '@palpation','@opjavis','@accept',
+    ...FIN,'&fpr'], roles:['mec']},
+  ps:{n:'Intervention police secours', d:'Différend, tapage, violences, saisine', g:'Intervention', ic:'🚨', obj:'SAISINE - INTERVENTION', b:f=>[...DEBUT,'@origine=0',
+    "Prenons attache avec {req.id}", ...faitsF(f,"Constatons [constatations sur place@t]"), "La victime, {vic.id}, nous déclare : [déclarations de la victime@t]", ...has(f.docs, []), ...has(f.extra, []), '@cadre','@plainteV','@opjavis','@retour=2',...FIN], roles:['vic','req']},
+  constat:{n:'Transport et constatations', d:'Cambriolage, vol, dégradations', g:'Intervention', ic:'🏠', obj:'TRANSPORT SUR LES LIEUX ET CONSTATATIONS', b:f=>[...DEBUT,'@origine=0',
+    "Prenons attache avec {vic.id}, qui nous déclare avoir été victime de {infraction}", "Les faits auraient été commis entre le [date et heure de début des faits] et le [date et heure de fin des faits]", '@cadre=0', "En la présence constante de {vic}, procédons aux constatations suivantes",
+    "CONSTATATIONS§Il s'agit de [description du lieu (habitation, étage, accès)@t]", ...faitsF(f,"Constatons [traces, effractions et désordres@t]"), "PREJUDICE§La victime nous déclare la disparition de [objets dérobés@t]", ...has(f.docs, []), ...(f.extra?.length?f.extra:['@pts']),'@video',"Nos recherches n'amènent la découverte d'aucun autre indice ou objet utile à l'enquête",'@plainteV','@opjavis','@retour=2',...FIN,...annexe('[documents annexés:les photographies des lieux|les documents remis par la victime]')], roles:['vic']},
+  etal:{n:"Vol à l'étalage", d:"Auteur retenu par le magasin (art. 73)", g:'Intervention', ic:'🛍', obj:'INTERPELLATION', b:f=>[...DEBUT,'@origine=0',
+    "Prenons attache avec {tem.id}, [qualité du requérant:directeur du magasin|agent de sécurité|employé], qui nous déclare avoir retenu l'individu à [heure de l'appréhension@h] après [faits constatés par le magasin@t]", "*Vu les articles 53 et suivants et l'article 73 du Code de Procédure Pénale",
+    "PREJUDICE§Les articles dérobés sont : [articles, quantités et prix@t], pour un montant total de [montant total] euros", "Les marchandises [état des marchandises:sont restituées en bon état|sont restituées dégradées|ne sont pas restituées]", "INTERPELLATION§Prenons en charge l'individu à [heure de prise en charge@h]",'@menottage','@palpation','@identif',"Le responsable nous remet une déclaration de plainte au nom de l'établissement",'@video','@opjavis','@retour',...FIN,'&fpr',...annexe("la déclaration de plainte de l'établissement")], roles:['mec','tem']},
+  avp:{n:'Accident de la circulation', d:'Matériel ou corporel, véhicules, dépistages', g:'Route', ic:'🚗', obj:'ACCIDENT DE LA CIRCULATION', b:f=>[...DEBUT,'@origine=0',
+    ...has(f.avp, ["Constatons un accident [nature:matériel|corporel] impliquant [véhicules et usagers impliqués@t]", "VEHICULE A§Le véhicule A, [marque, modèle, immatriculation], est conduit par [identité du conducteur A@t]", "VEHICULE B§Le véhicule B, [marque, modèle, immatriculation], est conduit par [identité du conducteur B@t]", "CIRCONSTANCES§[Déroulement de l'accident@t]", "Le point de choc se situe [emplacement du choc]", "Conditions : [météo, luminosité, chaussée]"]), '@opjavis=1','@retour=2',...FIN], roles:['aut']},
+  alcool:{n:"Conduite sous l'empire d'un état alcoolique", d:'Dépistage, éthylomètre, rétention', g:'Route', ic:'🍺', obj:'SAISINE - CONDUITE AU POSTE', b:f=>[...DEBUT,
+    "Constatons que le conducteur du véhicule [marque, couleur, immatriculation], circulant [voie et sens de circulation], [infraction ou motif du contrôle@t]", "Effectuons les gestes réglementaires d'interception ; le conducteur arrête son véhicule {lieu} à [heure de l'interception@h]", "*Vu les articles L. 234-1 et suivants du Code de la Route",'@identif','@depalc','@cadre=0','@palpation','@menottage','@opjavis','@retour',...FIN,"@ethylo",'&fpr',...mention("Mentionnons que le véhicule est [devenir du véhicule:immobilisé sur place|remis à un conducteur désigné|placé en fourrière]"),...mention("Procédons à la rétention du permis de conduire n° [numéro de permis] de {mec}")], roles:['mec']},
+  ipm:{n:'Ivresse publique et manifeste', d:'Examen médical, chambre de sûreté', g:'Contrôle', ic:'🌙', obj:'SAISINE', b:f=>[...DEBUT,'@origine',
+    "Constatons que l'individu présente les signes suivants : [signes extérieurs d'ivresse@t]", "Considérant que cet individu présente les signes caractéristiques d'une ivresse publique et manifeste","*Vu l'article L. 3341-1 du Code de la Santé Publique",'@identif','@palpation','@ipm','@opjavis',...FIN,'&fpr'], roles:['mec']},
+  plainte:{n:'Plainte contre X', d:'Trame de déclaration de la victime', g:'Audition', ic:'✍️', obj:'PLAINTE', b:f=>["Étant au service","Agissant conformément aux instructions permanentes de {autorite}","Constatons que se présente {vic}, qui nous informe avoir été victime de {infraction}, commis le [date et heure des faits] à [lieu des faits]",'@cadre=0',
+    "Information reçue des droits mentionnés à l'article 10-2 du Code de Procédure Pénale","{vic} nous déclare","SUR SON IDENTITE§{vic.id}","SUR LES FAITS§« [déroulé des faits (heure, lieu, mode opératoire)@t]","SIGNALEMENT§[description de l'auteur, direction de fuite@t]","PREJUDICE§[objets dérobés (IMEI, n° de série, valeur)@t]","[reconnaissance de l'auteur:Je suis capable de reconnaître l'auteur|Je ne suis pas capable de reconnaître l'auteur]","Je dépose plainte contre X pour les faits de {infraction}","Je n'ai rien de plus à ajouter »","Après lecture faite personnellement, {vic} persiste et signe avec nous le présent procès-verbal à [heure de fin@h]","#3",...mention("Remettons à la victime le formulaire d'information des droits des victimes, un récépissé de sa plainte et la copie du présent")], roles:['vic']},
+  temoin:{n:'Audition de témoin', d:'Trame identité, faits, signalement', g:'Audition', ic:'💬', obj:'AUDITION DE TEMOIN', b:f=>["Étant au service","Agissant conformément aux instructions de {opj}, Officier de Police Judiciaire","Poursuivant l'enquête",'@cadre=0',"Constatons que se présente {tem}, qui nous déclare","SUR SON IDENTITE§{tem.id}","SUR LES FAITS§« [ce que le témoin a vu et entendu@t]","SIGNALEMENT§[description de l'auteur@t]","Je n'ai rien de plus à ajouter »","Après lecture faite personnellement, {tem} persiste et signe avec nous le présent procès-verbal à [heure de fin@h]","#3"], roles:['tem']},
+  vierge:{n:'PV vierge', d:'Vous écrivez tout, avec les formules à portée', g:'Autre', ic:'📄', obj:'', b:f=>["Étant de service","[Votre premier paragraphe@t]",...FIN], roles:[]}
+};
+
+/* ================= Modèles essentiels, garde à vue, audition libre =================
+   Droits rédigés d'après : CPP art. 61-1, 62-2, 63 à 64, 706-112-1, 706-112-2 (dont loi n° 2024-364 du 22 avril 2024,
+   applicable au 1er juillet 2024) et CJPM art. L. 412-1, L. 412-2, L. 413-1 à L. 413-15. Régime de droit commun. */
+const CPP = 'du Code de Procédure Pénale', CJPM = 'du Code de la Justice Pénale des Mineurs';
+Object.assign(V, {
+  cadreE:{t:"Cadre d'enquête", b:true, o:[
+    ['Flagrance', ["Poursuivant l'enquête de flagrance", `Vu les articles 53 et suivants ${CPP}`]],
+    ['Préliminaire', ["Poursuivant l'enquête préliminaire", `Vu les articles 75 et suivants ${CPP}`]],
+    ['Commission rogatoire', ["Agissant en exécution de la commission rogatoire n° [n° de commission rogatoire] délivrée le [date de la commission rogatoire@d] par [juge d'instruction mandant]", `Vu les articles 151 et suivants ${CPP}`]]]},
+  langue:{t:'Langue et interprète', m:'INTERPRETE', o:[
+    ['Comprend le français', ["Constatons que l'intéressé(e) parle et comprend la langue française"]],
+    ['Interprète présent', ["Faisons appel à [nom de l'interprète], interprète en langue [langue], [qualité de l'interprète:inscrit sur la liste des experts judiciaires|qui prête serment d'apporter son concours à la justice en son honneur et en sa conscience], dont le concours est assuré tout au long du présent"]],
+    ['Interprète par téléphone', ["Vu l'article 706-71 du Code de Procédure Pénale, [nom de l'interprète], interprète en langue [langue], ne pouvant se déplacer en raison de [motif de l'impossibilité], son assistance est assurée par un moyen de télécommunication"]]]},
+  vehcadre:{t:'Fondement de la visite du véhicule', b:true, o:[
+    ['Flagrance (78-2-3)', [`Vu l'article 78-2-3 ${CPP}`, "Constatant à l'égard [personne visée:du conducteur|d'un passager] les raisons plausibles suivantes de soupçonner la commission d'un crime ou d'un délit flagrant : [raisons plausibles@t]"]],
+    ['Réquisitions (78-2-2)', ["Agissant sur réquisitions écrites du procureur de la République en date du [date des réquisitions@d], dont nous sommes en possession", `Vu l'article 78-2-2 ${CPP}`]],
+    ['Atteinte grave (78-2-4)', [`Vu l'article 78-2-4 ${CPP}`, "Agissant pour prévenir une atteinte grave à la sécurité des personnes et des biens, caractérisée par [circonstances@t], [accord:avec l'accord du conducteur|à défaut d'accord du conducteur, sur instructions du procureur de la République communiquées par tous moyens]"]],
+    ['Assentiment (76)', [`Vu les articles 75 et 76 ${CPP}`, "Muni de l'assentiment exprès, écrit de la main de {mec}, nous autorisant à procéder à la fouille de son véhicule"]]]},
+  vehpres:{t:'Présence lors de la visite', o:[
+    ['Conducteur', ["En la présence constante et effective de {mec}, conducteur, procédons à la visite du véhicule à [heure de début de la visite@h]"]],
+    ['Propriétaire', ["En la présence constante et effective de [propriétaire du véhicule], propriétaire, procédons à la visite du véhicule à [heure de début de la visite@h]"]],
+    ['Personne requise', ["En l'absence du conducteur et du propriétaire, requérons [personne requise], ne relevant pas de notre autorité administrative, et procédons en sa présence à la visite du véhicule à [heure de début de la visite@h]"]]]},
+  decouv:{t:'Découverte', o:[
+    ['Rien', ["Nos recherches n'amènent la découverte d'aucun objet ou indice utile à l'enquête"]],
+    ['Objet saisi', ["Dans [emplacement précis], découvrons [objet découvert]", "Représentons cet objet à l'intéressé(e), qui nous déclare : « [déclaration sur l'objet@t] »", "SAISIE - SCELLE§Saisissons et plaçons sous scellé [type de scellé:fermé|ouvert|découvert] numéro [n° du scellé] [désignation du scellé@t]"]],
+    ['Objet appréhendé', ["Dans [emplacement précis], découvrons [objet découvert]", "Représentons cet objet à l'intéressé(e), qui nous déclare : « [déclaration sur l'objet@t] »", "Appréhendons [objet découvert] aux fins de remise ultérieure à l'Officier de Police Judiciaire"]]]},
+  fpers:{t:'Nature de la fouille', b:false, o:[
+    ['Mesure de sécurité', [`Vu l'article 63-6 ${CPP} et les nécessités de la sécurité de la personne et d'autrui`, "Procédons, par un fonctionnaire du même sexe, à une palpation de sécurité et au retrait des objets et effets pouvant constituer un danger, sans fouille intégrale"]],
+    ['Fouille intégrale', [`Vu l'article 63-7 ${CPP}`, "Sur décision de {opj}, Officier de Police Judiciaire, la fouille intégrale étant indispensable pour les nécessités de l'enquête en ce que [nécessité de la fouille intégrale@t], et la fouille par palpation ou l'utilisation de moyens de détection électronique ne pouvant être réalisée", "Procédons à la fouille intégrale dans un espace fermé, par une personne du même sexe que l'intéressé(e)"]]]},
+  percadre:{t:'Fondement de la perquisition', b:true, o:[
+    ['Flagrance', ["Poursuivant l'enquête de flagrance", `Vu les articles 53 et suivants, 56, 57 et 59 ${CPP}`]],
+    ['Assentiment', ["Poursuivant l'enquête préliminaire", `Vu les articles 57, 59, 75 et 76 ${CPP}`, "Muni de l'assentiment exprès, écrit de la main de {mec}, nous autorisant à procéder à la perquisition de son domicile et aux saisies utiles"]],
+    ['Autorisation JLD', ["Poursuivant l'enquête préliminaire", `Vu les articles 57, 59, 75 et 76 ${CPP}`, "Muni de l'autorisation écrite et motivée du juge des libertés et de la détention en date du [date de l'autorisation JLD@d]"]],
+    ['Commission rogatoire', ["Agissant en exécution de la commission rogatoire n° [n° de commission rogatoire] délivrée le [date de la commission rogatoire@d] par [juge d'instruction mandant]", `Vu les articles 92 à 97 et 151 et suivants ${CPP}`]]]},
+  perpres:{t:'Présence lors de la perquisition', o:[
+    ['Occupant', ["En la présence constante et effective de {mec}, effectuons une minutieuse perquisition"]],
+    ['Représentant désigné', ["{mec} étant dans l'impossibilité d'y assister en raison de [motif de l'absence], effectuons une minutieuse perquisition en la présence constante et effective de [représentant désigné], représentant de son choix"]],
+    ['Deux témoins', ["{mec} étant dans l'impossibilité d'y assister en raison de [motif de l'absence] et n'ayant pas désigné de représentant, requérons [premier témoin requis] et [second témoin requis], ne relevant pas de notre autorité administrative, et effectuons en leur présence constante et effective une minutieuse perquisition"]]]},
+  acces:{t:'Accès aux lieux', o:[
+    ['Occupant ouvre', ["Frappons à la porte et énonçons notre qualité et l'objet de notre transport ; [personne qui ouvre] nous ouvre"]],
+    ['Avec les clés', ["Pénétrons dans les lieux à l'aide des clés [provenance des clés:remises par l'intéressé|provenant de la fouille de l'intéressé]"]],
+    ['Serrurier', ["Requérons [serrurier requis], serrurier, qui procède à l'ouverture de la porte"]]]},
+  /* --- Garde à vue --- */
+  peineMaj:{t:'Peine encourue', o:[
+    ['1 an ou plus', ["Cette durée pourra être prolongée d'un nouveau délai de vingt-quatre heures au plus, sur autorisation écrite et motivée du magistrat, le crime ou le délit étant puni d'une peine d'emprisonnement supérieure ou égale à un an"]],
+    ['Moins d\'1 an', ["Cette durée ne pourra être prolongée, le délit étant puni d'une peine d'emprisonnement inférieure à un an"]]]},
+  peineM13:{t:'Peine encourue', o:[
+    ['5 ans ou plus', ["Cette durée pourra être prolongée d'un nouveau délai de vingt-quatre heures au plus, sur autorisation du magistrat après présentation devant lui, le crime ou le délit étant puni d'une peine d'emprisonnement supérieure ou égale à cinq ans"]],
+    ['Moins de 5 ans', ["Cette durée ne pourra être prolongée, le délit étant puni d'une peine d'emprisonnement inférieure à cinq ans"]]]},
+  proche:{t:'Avis à un proche', m:'AVIS PROCHE', o:[
+    ['Demandé', ["« Je désire faire prévenir [personne à prévenir, lien et téléphone] »"]],
+    ['Refusé', ["« Je ne désire faire prévenir aucun proche ni aucune autre personne »"]]]},
+  employeur:{t:"Avis à l'employeur", o:[
+    ['Demandé', ["« Je désire faire prévenir mon employeur, [employeur et téléphone] »"]],
+    ['Refusé', ["« Je ne désire pas faire prévenir mon employeur »"]],
+    ['Sans employeur', ["« Je n'ai pas d'employeur »"]]]},
+  consulat:{t:'Autorités consulaires', o:[
+    ['Demandé', ["« Je désire faire prévenir les autorités consulaires de [État dont la personne est ressortissante] »"]],
+    ['Refusé', ["« Je ne désire pas faire prévenir les autorités consulaires de mon pays »"]]]},
+  communic:{t:'Communication avec un tiers', o:[
+    ['Demandée', ["« Je désire communiquer avec [personne avec qui communiquer], sous réserve de l'autorisation de l'Officier de Police Judiciaire »"]],
+    ['Non demandée', ["« Je ne désire communiquer avec aucun tiers »"]]]},
+  medecin:{t:'Examen médical', m:'MEDECIN', o:[
+    ['Demandé', ["« Je désire être examiné(e) par un médecin »"]],
+    ['Refusé', ["« Je ne désire pas être examiné(e) par un médecin. Je prends acte que je peux revenir sur cette décision et que la personne prévenue peut demander cet examen »"]]]},
+  avocat:{t:"Assistance d'un avocat", m:'AVOCAT', o:[
+    ['Avocat choisi', ["« Je désire être assisté(e) par Maître [avocat choisi], avocat au barreau de [barreau] »", "« Je prends acte que, s'il ne peut être contacté ou déclare ne pas pouvoir se présenter dans un délai de deux heures, le bâtonnier sera saisi sans délai aux fins de désignation d'un avocat commis d'office »"]],
+    ["Commis d'office", ["« Je désire être assisté(e) par un avocat commis d'office »"]],
+    ['Pas d\'avocat', ["« Je ne désire pas, pour le moment, être assisté(e) par un avocat. Je prends acte que je peux revenir sur cette décision à tout moment »"]]]},
+  avocatMin:{t:"Avocat (obligatoire pour un mineur)", m:'AVOCAT', o:[
+    ['Choisi par le mineur', ["« Je désire être assisté(e) par Maître [avocat choisi], avocat au barreau de [barreau] »"]],
+    ['Choisi par les représentants', ["Mentionnons que les représentants légaux ont désigné Maître [avocat choisi], avocat au barreau de [barreau]"]],
+    ["Commis d'office", ["Ni le mineur ni ses représentants légaux n'ayant désigné d'avocat, informons par tout moyen et sans délai le bâtonnier afin qu'il en commette un d'office"]]]},
+  replegaux:{t:'Représentants légaux', m:'REPRESENTANTS LEGAUX', o:[
+    ['Avisés', ["Avisons [représentant légal, lien et téléphone] à [heure de l'avis au représentant légal@h] de la mesure et des droits du mineur, dont le droit de désigner un avocat et de demander un examen médical"]],
+    ['Non joints', ["Mentionnons que nos tentatives pour joindre [représentant légal, lien et téléphone] à [heure de l'avis au représentant légal@h] demeurent infructueuses, et que [diligences accomplies@t]"]],
+    ['Avis différé', ["Mentionnons que, sur décision de [magistrat], l'information des représentants légaux est différée, [motif du report:pour permettre le recueil ou la conservation des preuves|pour prévenir une atteinte grave à la vie, à la liberté ou à l'intégrité physique d'une personne], pour une durée de [durée du report] heures"]]]},
+  accomp:{t:'Accompagnement du mineur', o:[
+    ['Accompagné', ["Le mineur est accompagné lors de la présente audition par [accompagnant et qualité]"]],
+    ['Non accompagné', ["Mentionnons que le mineur n'est pas accompagné de ses représentants légaux, [motif:l'autorité qui procède à l'acte estimant que cela n'est pas dans son intérêt supérieur|leur présence étant de nature à porter préjudice à la procédure|les représentants n'ayant pu être joints ou identifiés|les représentants ne s'étant pas présentés]"]]]},
+  enreg:{t:'Enregistrement audiovisuel', m:'ENREGISTREMENT', o:[
+    ['Réalisé', [`Informons l'intéressé(e) que son audition fait l'objet d'un enregistrement audiovisuel`]],
+    ['Impossible', ["L'enregistrement ne pouvant être effectué en raison d'une impossibilité technique, à savoir [nature de l'impossibilité@t], en avisons immédiatement [magistrat]"]]]},
+  protec:{t:'Avis au tuteur ou curateur', m:'MAJEUR PROTEGE', o:[
+    ['Avisé', ["Avisons [tuteur, curateur ou mandataire, et téléphone] à [heure de l'avis au tuteur@h], informé de sa faculté de désigner un avocat ou d'en faire désigner un par le bâtonnier"]],
+    ['Non joint', ["Mentionnons que nos tentatives pour joindre [tuteur, curateur ou mandataire, et téléphone] à [heure de l'avis au tuteur@h] demeurent infructueuses, et que [diligences accomplies@t]"]],
+    ['Différé par magistrat', ["Mentionnons que, sur décision de [magistrat], l'avis au tuteur ou curateur [décision:est différé|n'est pas délivré]"]]]},
+  venue:{t:'Comparution', o:[
+    ['De son plein gré', ["« Je confirme être devant vous de mon plein gré »"]],
+    ['A suivi les agents', ["« Je confirme avoir suivi de mon plein gré les agents de la force publique et n'avoir subi aucune contrainte de leur part lors du transport »"]]]},
+  avocatL:{t:"Assistance d'un avocat", m:'AVOCAT', o:[
+    ['Entendu sans avocat', ["« Je ne désire pas, pour le moment, être assisté(e) par un avocat et j'accepte expressément d'être entendu(e) hors sa présence. Je prends acte que je peux revenir sur cette décision à tout moment »"]],
+    ['Avocat choisi', ["« Je désire être assisté(e) par Maître [avocat choisi], avocat au barreau de [barreau] »"]],
+    ["Commis d'office", ["« Je désire être assisté(e) par un avocat désigné d'office par le bâtonnier »"]]]},
+  avocatLM:{t:'Avocat du mineur', m:'AVOCAT', o:[
+    ['Choisi', ["Le mineur est assisté de Maître [avocat choisi], avocat au barreau de [barreau], désigné par [désigné par:lui-même|ses représentants légaux]"]],
+    ["Commis d'office", ["Ni le mineur ni ses représentants légaux n'ayant désigné d'avocat, informons par tout moyen et sans délai le bâtonnier afin qu'il en commette un d'office"]],
+    ['Décision du magistrat', [`Mentionnons que [magistrat], avisé en application de l'article L. 412-2 ${CJPM}, estime que l'assistance d'un avocat n'apparaît pas proportionnée au regard des circonstances de l'espèce, de la gravité de l'infraction, de la complexité de l'affaire et des mesures susceptibles d'être adoptées`]]]},
+  avPres:{t:"Présence de l'avocat à l'audition", m:'AVOCAT', o:[
+    ['Présent', ["En la présence de Maître [avocat présent], avocat au barreau de [barreau], à qui nous rappelons qu'il pourra poser des questions à l'issue de l'audition et présenter des observations écrites"]],
+    ["N'a pas demandé d'avocat", ["Mentionnons que l'intéressé(e) n'a pas demandé à être assisté(e) par un avocat lors de ses auditions et confirme cette décision"]],
+    ['Renonciation expresse', ["L'intéressé(e), qui avait sollicité l'assistance d'un avocat, nous déclare : « Je renonce expressément à la présence de l'avocat pour la présente audition »"]],
+    ['Présence différée', ["Mentionnons que, par décision écrite et motivée de [magistrat] en date du [date de la décision@d] jointe à la procédure, la présence de l'avocat est différée"]]]},
+  avPresM:{t:"Présence de l'avocat à l'audition", m:'AVOCAT', o:[
+    ['Présent', ["En la présence de Maître [avocat présent], avocat au barreau de [barreau], à qui nous rappelons qu'il pourra poser des questions à l'issue de l'audition et présenter des observations écrites"]],
+    ['Présence différée', ["Mentionnons que, par décision écrite et motivée de [magistrat] en date du [date de la décision@d] jointe à la procédure, la présence de l'avocat est différée"]]]},
+  avFin:{t:"Fin de l'audition : avocat", o:[
+    ['Questions posées', ["Demandons à Maître [avocat présent] s'il souhaite poser des questions : [questions de l'avocat et réponses@t]"]],
+    ['Aucune question', ["Maître [avocat présent], invité à poser des questions, n'en a aucune à formuler"]],
+    ['Sans avocat', []]]},
+  lecture:{t:'Lecture et signature', o:[
+    ['Lit et signe', ["Après lecture faite personnellement, l'intéressé(e) persiste et signe avec nous le présent à [heure de fin@h]"]],
+    ['Lecture par interprète', ["Après lecture faite par le truchement de l'interprète, l'intéressé(e) persiste et signe avec nous et l'interprète le présent à [heure de fin@h]"]],
+    ['Lecture par nous', ["Après lecture faite par nous-même, l'intéressé(e) déclarant ne pouvoir lire, persiste et signe avec nous le présent à [heure de fin@h]"]],
+    ['Refus de signer', ["Après lecture faite, l'intéressé(e) refuse de signer le présent, clos à [heure de fin@h]"]]]},
+  domi:{t:'Domicile déclaré', o:[
+    ['Adresse personnelle', ["« Je demeure à l'adresse mentionnée ci-dessus »"]],
+    ['Adresse du service (706-57)', [`Mentionnons que, sur autorisation de [magistrat] en application de l'article 706-57 ${CPP}, l'intéressé(e) déclare comme domicile l'adresse du service, son adresse personnelle étant inscrite sur le registre prévu à cet effet`]]]},
+  filmVic:{t:"Audition filmée d'un mineur victime", m:'ENREGISTREMENT', o:[
+    ['Filmée (706-52)', [`Vu l'article 706-52 ${CPP}, informons le mineur et [représentant légal, lien et téléphone] que son audition fait l'objet d'un enregistrement audiovisuel`]],
+    ['Impossibilité technique', ["L'enregistrement ne pouvant être effectué en raison d'une impossibilité technique, à savoir [nature de l'impossibilité@t], en avisons immédiatement [magistrat]"]],
+    ['Non concernée', []]]},
+  suiteGav:{t:'Suite de la mesure', o:[
+    ['Laissé libre', ["Conformément aux instructions de [magistrat], l'intéressé(e) est laissé(e) libre à [heure de fin de la mesure@h], à charge de déférer à toute convocation de justice ou de police"]],
+    ['Déféré', ["Conformément aux instructions de [magistrat], la mesure est levée à [heure de fin de la mesure@h] et l'intéressé(e) est déféré(e) devant ce magistrat"]],
+    ['Remis en liberté, convoqué', ["Conformément aux instructions de [magistrat], l'intéressé(e) est laissé(e) libre à [heure de fin de la mesure@h] après remise d'une convocation en justice pour le [date de l'audience@d]"]]]},
+  prol:{t:'Présentation au magistrat', o:[
+    ['Sans présentation', ["[Magistrat] nous a délivré une autorisation écrite et motivée de prolongation, sans présentation préalable"]],
+    ['Présentation physique', ["Après présentation de l'intéressé(e) devant lui, [magistrat] nous a délivré une autorisation écrite et motivée de prolongation"]],
+    ['Visioconférence', ["Après présentation de l'intéressé(e) par un moyen de télécommunication audiovisuelle, [magistrat] nous a délivré une autorisation écrite et motivée de prolongation"]]]}
+});
+V.avMag = {t:'Avis au magistrat', m:'AVIS MAGISTRAT', o:[['Avisé', [`Dès le début de la mesure, informons [magistrat] à [heure de l'avis au magistrat@h], par [moyen de l'avis:téléphone|courriel|télécopie], du placement en garde à vue de {mec}, des motifs justifiant ce placement et de la qualification des faits notifiée à l'intéressé(e)`, "Ce magistrat nous donne pour instructions : [instructions du magistrat@t]"]]]};
+V.avProche = {t:'Avis au proche', m:'AVIS PROCHE', o:[['Joint', ["À la demande de l'intéressé(e), avisons [personne à prévenir, lien et téléphone] à [heure de l'avis au proche@h] de la mesure dont il (elle) fait l'objet"]], ['Non joint', ["Mentionnons que nos tentatives pour joindre [personne à prévenir, lien et téléphone] à [heure de l'avis au proche@h] demeurent infructueuses"]], ['Différé ou refusé', ["Mentionnons que, sur décision de [magistrat], l'avis au proche [décision sur l'avis:est différé|n'est pas délivré], [motif du report:pour permettre le recueil ou la conservation des preuves|pour prévenir une atteinte grave à la vie, à la liberté ou à l'intégrité physique d'une personne]"]], ['Non demandé', []]]};
+V.avMed = {t:'Avis au médecin', m:'MEDECIN', o:[['Requis', ["Requérons le médecin [médecin requis] à [heure de l'avis au médecin@h] aux fins d'examen de l'intéressé(e)", "Le médecin examine l'intéressé(e) à [heure de l'examen@h] et conclut que son état de santé est [conclusion:compatible avec la mesure dans les locaux de police|incompatible avec la mesure]"]], ['Non demandé', []]]};
+V.avAv = {t:"Avis à l'avocat", m:'AVOCAT', o:[
+  ['Joint', ["Avisons Maître [avocat choisi] à [heure de l'avis à l'avocat@h] de la demande de l'intéressé(e), de la nature et de la date présumée de l'infraction", "Maître [avocat choisi] nous indique se présenter à [heure d'arrivée annoncée@h]"]],
+  ["Saisine du bâtonnier", ["Maître [avocat choisi] [cause:ne pouvant être contacté|déclarant ne pas pouvoir se présenter dans un délai de deux heures|ne s'étant pas présenté dans un délai de deux heures], saisissons sans délai le bâtonnier à [heure de saisine du bâtonnier@h] aux fins de désignation d'un avocat commis d'office"]],
+  ["Commis d'office", ["Saisissons le bâtonnier à [heure de saisine du bâtonnier@h] aux fins de désignation d'un avocat commis d'office"]], ['Non demandé', []]]};
+V.entretien = {t:"Entretien avec l'avocat", o:[['Réalisé', ["Maître [avocat présent] s'entretient avec l'intéressé(e) de [début de l'entretien@h] à [fin de l'entretien@h], dans des conditions garantissant la confidentialité"]], ['Non réalisé', []]]};
+
+const OBJ62 = "[objectifs de l'article 62-2@m:permettre l'exécution des investigations impliquant la présence ou la participation de la personne (1°)|garantir la présentation de la personne devant le procureur de la République afin que ce magistrat puisse apprécier la suite à donner à l'enquête (2°)|empêcher que la personne ne modifie les preuves ou indices matériels (3°)|empêcher que la personne ne fasse pression sur les témoins ou les victimes ainsi que sur leur famille ou leurs proches (4°)|empêcher que la personne ne se concerte avec d'autres personnes susceptibles d'être ses coauteurs ou complices (5°)|garantir la mise en œuvre des mesures destinées à faire cesser le crime ou le délit (6°)]";
+const min = o => /^m\d/.test(o.prof||''), ret = o => o.prof === 'm10';
+const AU = ["Nous trouvant au service", "{controle}"];
+const FAITS = "{infraction}, commis le [date des faits] à [lieu des faits]";
+const mes = o => ret(o) ? 'retenue' : 'garde à vue';
+const vuG = o => `*Vu les articles 62-2 à 64 ${CPP}${o.prot ? ", 706-112-1 du même code" : ''}${min(o) ? ` et les articles ${ret(o) ? 'L. 413-1 à L. 413-5' : 'L. 413-6 à L. 413-11'} et L. 413-12 et suivants ${CJPM}` : ''}`;
+const droitsG = o => [
+  "DROITS§Informons immédiatement l'intéressé(e), dans une langue qu'il (elle) comprend, des droits attachés à cette mesure ; il (elle) nous déclare",
+  "« Je prends acte que j'ai le droit, lors de mes auditions, après avoir décliné mon identité, de faire des déclarations, de répondre aux questions qui me sont posées ou de me taire »",
+  "« Je prends acte que j'ai le droit, s'il y a lieu, d'être assisté(e) par un interprète »",
+  `« Je prends acte que j'ai le droit de consulter, dans les meilleurs délais et au plus tard avant l'éventuelle prolongation de la mesure, les documents mentionnés à l'article 63-4-1 ${CPP} : procès-verbal de notification, certificat médical et procès-verbaux de mes auditions et confrontations »`,
+  "« Je prends acte que j'ai le droit de présenter des observations au procureur de la République ou, le cas échéant, au juge des libertés et de la détention lorsque ce magistrat se prononce sur l'éventuelle prolongation de la mesure, tendant à ce qu'il y soit mis fin ; si je ne suis pas présenté(e) devant lui, mes observations peuvent être recueillies dans un procès-verbal d'audition qui lui est communiqué avant qu'il ne statue »",
+  ...(min(o) ? ["« Je prends acte que mes représentants légaux et, le cas échéant, la personne ou le service auquel je suis confié(e) sont informés de la mesure et reçoivent les mêmes informations que moi »",
+    "« Je prends acte que je peux être accompagné(e) par mes représentants légaux ou, à défaut, par un adulte approprié lors de mes auditions, si l'autorité qui procède à cet acte estime que cela est dans mon intérêt supérieur et que leur présence ne porte pas préjudice à la procédure »",
+    "« Je prends acte que j'ai droit à la protection de ma vie privée, garantie par l'interdiction de diffuser les enregistrements de mes auditions, par la tenue des audiences en publicité restreinte et par l'interdiction de publier tout élément permettant mon identification »",
+    "« Je prends acte que j'ai le droit d'être retenu(e) séparément des majeurs, à la préservation de ma santé et au respect de ma liberté de religion ou de conviction »", '@replegaux'] :
+   ["« Je prends acte que j'ai le droit de faire prévenir par téléphone une personne avec laquelle je vis habituellement, l'un de mes parents en ligne directe, l'un de mes frères et sœurs ou toute autre personne que je désigne, ainsi que mon employeur et, si je suis de nationalité étrangère, les autorités consulaires de mon pays, et de demander à communiquer avec l'une de ces personnes »", '@proche']),
+  ...(ret(o) ? [] : ['@employeur']), ...(o.etr ? ['@consulat'] : []), '@communic',
+  ...(o.prot ? ["« Je vous informe que je fais l'objet d'une mesure de [mesure de protection:tutelle|curatelle|sauvegarde de justice|habilitation familiale|mandat spécial] »", "« Je prends acte que la personne chargée de ma protection est avisée dans un délai de six heures au plus, sauf décision contraire du magistrat, et qu'elle peut désigner un avocat et demander que je sois examiné(e) par un médecin »", '@protec'] : min(o) ? [] : ["« Je vous informe que je ne fais l'objet d'aucune mesure de protection juridique »"]),
+  ...(o.prof === 'm10' || o.prof === 'm13' ? ["MEDECIN§« Je prends acte qu'un médecin, désigné par le magistrat dès le début de la mesure, doit m'examiner »"] : ["« Je prends acte que j'ai le droit d'être examiné(e) par un médecin »", '@medecin']),
+  "« Je prends acte que " + (min(o) ? "je dois être assisté(e) par un avocat dès le début de la mesure" : "j'ai le droit d'être assisté(e) par un avocat dès le début de la mesure") + ", que je peux m'entretenir avec lui pendant une durée qui ne peut excéder trente minutes et qu'il assiste à mes auditions et confrontations »",
+  ...(min(o) ? ['@avocatMin'] : ["« Je prends acte que, si j'en fais la demande, je ne pourrai être entendu(e) sur les faits sans la présence de l'avocat, sauf renonciation expresse de ma part mentionnée au procès-verbal ou décision écrite et motivée du magistrat différant sa présence »", '@avocat']),
+  `« Un document énonçant ces droits m'est remis, conformément à l'article 803-6 ${CPP}. Je suis informé(e) que je peux le conserver pendant toute la durée de la mesure »`,
+  "« Je prends acte de l'ensemble de ces droits »"];
+const droitsL = o => ["DROITS§Avant toute audition, informons l'intéressé(e) de ses droits ; il (elle) nous déclare",
+  `« Vous m'informez de la qualification, de la date et du lieu présumés de l'infraction que je suis soupçonné(e) d'avoir commise ou tenté de commettre, en l'espèce ${FAITS} »`,
+  "« Vous m'informez que je vais être entendu(e) librement sur ces faits »", "« Je prends acte que j'ai le droit de quitter à tout moment les locaux où je suis entendu(e) »", "« Je prends acte que j'ai le droit, le cas échéant, d'être assisté(e) par un interprète »",
+  "« Je prends acte que j'ai le droit, après avoir décliné mon identité, de faire des déclarations, de répondre aux questions qui me sont posées ou de me taire »",
+  "« Je prends acte que je peux bénéficier, le cas échéant gratuitement, de conseils juridiques dans une structure d'accès au droit »",
+  ...(o.peine !== 'non' ? ["« Je prends acte que " + (min(o) ? "je dois être assisté(e) par un avocat, choisi par moi ou mes représentants légaux ou désigné d'office par le bâtonnier" : "j'ai le droit d'être assisté(e), au cours de mon audition ou de ma confrontation, par un avocat choisi par moi ou désigné d'office par le bâtonnier") + ". Je suis informé(e) que les frais sont à ma charge sauf si je remplis les conditions d'accès à l'aide juridictionnelle, qui me sont rappelées »", min(o) ? '@avocatLM' : '@avocatL'] : []),
+  ...(min(o) ? ["« Je prends acte que mes représentants légaux et, le cas échéant, la personne ou le service auquel je suis confié(e) sont informés de cette audition et reçoivent les mêmes informations que moi, et que je peux être accompagné(e) par eux ou par un adulte approprié »", "« Je prends acte que j'ai droit à la protection de ma vie privée, garantie par l'interdiction de diffuser les enregistrements de mes auditions, par la tenue des audiences en publicité restreinte et par l'interdiction de publier tout élément permettant mon identification »", '@replegaux'] : []),
+  ...(o.prot ? ["« Je vous informe que je fais l'objet d'une mesure de [mesure de protection:tutelle|curatelle|sauvegarde de justice|habilitation familiale|mandat spécial] »", "« Je prends acte que la personne chargée de ma protection est avisée et peut désigner un avocat ou en faire désigner un par le bâtonnier »", '@protec'] : min(o) ? [] : ["« Je vous informe que je ne fais l'objet d'aucune mesure de protection juridique »"])];
+const vuL = o => `*Vu l'article 61-1 ${CPP}${o.prot ? ' et l\'article 706-112-2 du même code' : ''}${min(o) ? ` et les articles L. 412-1 et L. 412-2 ${CJPM}` : ''}`;
+const idAud = r => [`SUR SON IDENTITE§« Je me nomme {${r}.id} »`, "« Ma situation familiale est la suivante : [situation familiale] »", "« J'exerce la profession de [profession et employeur] »"];
+const P_AGE = {k:'prof', l:'Âge', v:[['maj','Majeur'],['m16','16 à 17 ans'],['m13','13 à 15 ans']]};
+const P_PLUS = [{k:'etr', l:'Étranger (interprète, consulat)', sw:1}, {k:'prot', l:'Majeur protégé (tutelle, curatelle)', sw:1, si:o => !min(o)}];
+const SF = o => o.etr ? '#4' : '#3';
+
+const ESS = {
+  fouille:{n:'Fouille', d:'Véhicule, bagages ou personne gardée à vue', g:'Essentiels', ic:'🔦', roles:['mec'],
+    opts:[{k:'st', l:'Objet de la fouille', v:[['veh','Véhicule'],['pers','Personne en garde à vue'],['bag','Bagages']]}],
+    obj:o => ({veh:'VISITE DE VEHICULE', pers:'FOUILLE DE PERSONNE', bag:'FOUILLE DE BAGAGES'})[o.st],
+    b:(f,o) => o.st === 'pers' ? [...AU, "Assisté de [assistant présent]", '@cadreG', "Procédons à la fouille de {mec.id}, placé(e) en garde à vue depuis le [date et heure du placement]", '@fpers', "La fouille débute à [heure de début de la fouille@h] et prend fin à [heure de fin de la fouille@h]", '@decouv', "Les objets retirés et non saisis sont inventoriés et placés au coffre ou au casier de fouille : [inventaire des objets@t]", '@lecture', '#3', ...mention("Mentionnons cette opération au registre spécial de garde à vue")]
+      : [...DEBUT, '@origine', ...faitsF(f, "Constatons [constatations préalables@t]"), ...(o.st === 'veh' ? ["Le véhicule est un [marque, modèle, couleur], immatriculé [immatriculation], [situation:en circulation|à l'arrêt|en stationnement] {lieu}", '@identif', '@vehcadre', '@vehpres'] : ['@identif', '@vehcadre', "En la présence constante et effective de {mec}, procédons à la fouille de [bagages fouillés] à [heure de début de la visite@h]"]),
+        '@decouv', "Notre fouille prend fin à [heure de fin de la visite@h] sans incident", '@opjavis', "Dont procès-verbal, dont copie est remise à l'intéressé(e) et transmise au procureur de la République", '#5', '&fpr']},
+  perqui:{n:'Perquisition', d:'Flagrance, assentiment, JLD ou commission rogatoire', g:'Essentiels', ic:'🚪', obj:'PERQUISITION', roles:['mec'],
+    b:(f,o) => [...AU, "{assiste}", '@percadre', "Nous transportons {lieu}, domicile de {mec.id}", "Où étant à [heure d'arrivée@h], constatons qu'il s'agit de [description des lieux@t]", '@acces', "PERQUISITION§La perquisition débute à [heure de début de perquisition@h]", '@perpres', "Visitons successivement [pièces visitées@t]", '@decouv', "Notre perquisition prend fin à [heure de fin de perquisition@h] sans incident", "Nos recherches n'amènent la découverte d'aucun autre objet, trace ou indice utile à l'enquête", "Refermons les lieux et [remise des clés:remettons les clés à l'intéressé(e)|conservons les clés placées à la fouille de l'intéressé(e)]", '@lecture', '#5', ...annexe("[pièce annexée:l'assentiment écrit de l'intéressé(e)|l'autorisation du juge des libertés et de la détention|les photographies des lieux]"), 'AVIS O.P.J.§De même suite', "Rendons compte à {opj}, Officier de Police Judiciaire, de la perquisition effectuée", "Dont mention", '#1']},
+  audition:{n:'Audition', d:'Majeur, mineur, étranger, majeur protégé', g:'Essentiels', ic:'💬',
+    opts:[{k:'st', l:'Entendu comme', v:[['tem','Témoin'],['vic','Victime'],['lib','Suspect libre'],['gav','Gardé à vue']]}, {k:'peine', l:"Infraction punie d'emprisonnement", v:[['oui','Oui'],['non','Non']], si:o => o.st === 'lib'}, P_AGE, ...P_PLUS],
+    obj:o => ({tem:'AUDITION DE TEMOIN', vic:'AUDITION DE VICTIME', lib:'AUDITION LIBRE', gav:'AUDITION DE GARDE A VUE'})[o.st] + (min(o) ? ' - MINEUR' : ''),
+    role:o => ({tem:'tem', vic:'vic', lib:'mec', gav:'mec'})[o.st],
+    b:(f,o) => { const r = ESS.audition.role(o), I = `{${r}}`; return [...AU, o.st === 'gav' ? '@cadreG' : '@cadreL',
+      ...(o.st === 'lib' ? [vuL(o)] : o.st === 'gav' ? [`*Vu les articles 63-4-2 et 63-4-3 ${CPP}${min(o) ? ` et les articles L. 413-6 et L. 413-12 et suivants ${CJPM}` : ''}`] : []),
+      o.st === 'gav' ? `Faisons comparaître devant nous ${I}, extrait(e) de nos locaux de garde à vue à [heure de début de l'audition@h]` : `Constatons que se présente devant nous à [heure de début de l'audition@h] ${I}`,
+      ...(o.etr ? ['@langue'] : []),
+      ...(o.st === 'lib' ? ['@venue', ...droitsL(o)] : []),
+      ...(o.st === 'gav' ? [...(min(o) ? ['@enreg','@accomp','@avPresM'] : ['@avPres']), "Rappelons à l'intéressé(e) son droit, après avoir décliné son identité, de faire des déclarations, de répondre aux questions qui lui sont posées ou de se taire"] : []),
+      ...(o.st === 'lib' && min(o) ? ['@accomp'] : []),
+      ...(o.st === 'vic' ? [`Informons la victime des droits mentionnés à l'article 10-2 ${CPP}, dont le formulaire lui est remis`, ...(min(o) ? ["Le mineur est accompagné de [représentant légal, lien et téléphone]", '@filmVic'] : [])] : []),
+      ...(o.st === 'tem' ? [...(min(o) ? ["Le mineur est accompagné de [représentant légal, lien et téléphone]"] : []), `Mentionnons qu'il n'existe à son encontre aucune raison plausible de soupçonner qu'il (elle) a commis ou tenté de commettre une infraction (article 62 ${CPP})`] : []),
+      ...(o.prot && (o.st === 'tem' || o.st === 'vic') ? ["MAJEUR PROTEGE§Mentionnons que l'intéressé(e) fait l'objet d'une mesure de [mesure de protection:tutelle|curatelle|sauvegarde de justice|habilitation familiale|mandat spécial] exercée par [tuteur, curateur ou mandataire, et téléphone]"] : []),
+      `${I} nous déclare`, ...idAud(r), ...(o.st === 'tem' || o.st === 'vic' ? ['@domi'] : ["« Je [antécédents:n'ai jamais été condamné(e)|ai déjà été condamné(e)] »"]),
+      "SUR LES FAITS§« [déclarations spontanées@t] »", {k:'q', q:'', r:''},
+      ...(o.st === 'vic' ? ["PLAINTE§« [suite souhaitée:Je dépose plainte pour ces faits|Je ne souhaite pas déposer plainte|Je me réserve le droit de déposer plainte] »"] : []),
+      ...(o.st === 'gav' || o.st === 'lib' && o.peine !== 'non' ? ['@avFin'] : []), "« Je n'ai rien de plus à ajouter »", '@lecture', SF(o),
+      ...(o.st === 'gav' ? mention("Mentionnons au registre spécial de garde à vue que l'intéressé(e) est mis(e) au repos à [heure de mise au repos@h]") : [])]; }}
+};
+const GAV = {
+  gav:{n:'Placement en garde à vue et droits', d:'Notification, majeur ou mineur, retenue 10-12 ans', g:'Garde à vue', ic:'⏱', roles:['mec'],
+    opts:[{...P_AGE, v:[...P_AGE.v, ['m10','10 à 12 ans']]}, ...P_PLUS], obj:o => ret(o) ? 'NOTIFICATION DE RETENUE' : 'NOTIFICATION DE PLACEMENT EN GARDE A VUE',
+    b:(f,o) => [...AU, '@cadreG', vuG(o), ...(o.etr ? ['@langue'] : []), "Faisons comparaître devant nous {mec.id}",
+      `PLACEMENT§Lui notifions ${ret(o) ? `qu'avec l'accord préalable et sous le contrôle de [magistrat], il (elle) est placé(e) en retenue` : "qu'il (elle) est placé(e) en garde à vue"} à compter du [date de début de la mesure@d] à [heure de début de la mesure@h], moment de [point de départ:son interpellation|sa présentation à l'Officier de Police Judiciaire|son dépistage|sa conduite au service sous contrainte], pour une durée de ${ret(o) ? "[durée fixée par le magistrat] heures, qui ne peut excéder douze heures" : 'vingt-quatre heures'}`,
+      `Qu'il existe une ou plusieurs raisons plausibles de soupçonner qu'il (elle) a commis ou tenté de commettre ${ret(o) ? "un crime ou un délit puni d'au moins cinq ans d'emprisonnement" : "un crime ou un délit puni d'une peine d'emprisonnement"}, en l'espèce ${FAITS}`,
+      `MOTIFS§Que cette mesure constitue l'unique moyen de parvenir à l'un au moins des objectifs de l'article 62-2 ${CPP}, en l'espèce : ${OBJ62}`,
+      ...(ret(o) ? ["À titre exceptionnel, la retenue pourra être prolongée par décision motivée du magistrat pour une durée qui ne peut excéder douze heures, après présentation devant lui, sauf si les circonstances rendent cette présentation impossible"] : [o.prof === 'm13' ? '@peineM13' : '@peineMaj']),
+      ...droitsG(o), '@lecture', SF(o), 'AVIS MAGISTRAT§De même suite', `Informons [magistrat] à [heure de l'avis au magistrat@h] du placement en ${mes(o)} de {mec}, des motifs de la mesure et de la qualification des faits notifiée à l'intéressé(e)`, "Dont mention", '#1']},
+  gavavis:{n:'Avis et diligences', d:'Magistrat, proche, médecin, avocat, tuteur, représentants', g:'Garde à vue', ic:'📞', roles:['mec'], opts:[P_AGE, P_PLUS[1]], obj:'AVIS ET DILIGENCES - GARDE A VUE',
+    b:(f,o) => [...AU, '@cadreG', vuG(o), "Relatons les diligences accomplies à la suite du placement en garde à vue de {mec.id}, débuté le [date de début de la mesure@d] à [heure de début de la mesure@h]", '@avMag', ...(min(o) ? ['@replegaux'] : ['@avProche']), ...(o.prot ? ['@protec'] : []), '@avMed','@avAv','@entretien', "Dont procès-verbal", '#1']},
+  gavprol:{n:'Prolongation de garde à vue', d:'Droit commun, 24 heures supplémentaires', g:'Garde à vue', ic:'⏳', roles:['mec'], opts:[P_AGE, ...P_PLUS], obj:'NOTIFICATION DE PROLONGATION DE GARDE A VUE',
+    b:(f,o) => [...AU, '@cadreG', vuG(o), ...(o.etr ? ['@langue'] : []), "Faisons comparaître devant nous {mec.id}, gardé(e) à vue depuis le [date de début de la mesure@d] à [heure de début de la mesure@h]", `MOTIFS§Lui notifions que la prolongation de cette mesure constitue l'unique moyen de parvenir à l'un au moins des objectifs de l'article 62-2 ${CPP}, en l'espèce : ${OBJ62}`, `Qu'il existe des raisons plausibles de soupçonner qu'il (elle) a commis ou tenté de commettre ${FAITS}`, min(o) ? '@prol' : '@prol', "PROLONGATION§Que cette mesure est prolongée d'un nouveau délai de vingt-quatre heures au plus à compter du [date de prolongation@d] à [heure de prolongation@h]",
+      "DROITS§Lui rappelons ses droits ; l'intéressé(e) nous déclare", "« Je prends acte que j'ai le droit de me taire, d'être examiné(e) à nouveau par un médecin et de m'entretenir à nouveau avec un avocat pendant une durée qui ne peut excéder trente minutes »", '@medecin', min(o) ? '@avocatMin' : '@avocat', '@lecture', SF(o)]},
+  gavfin:{n:'Déroulement et fin de garde à vue', d:'Récapitulatif, repos, alimentation, suite', g:'Garde à vue', ic:'🔓', roles:['mec'], opts:[P_AGE, ...P_PLUS], obj:'DEROULEMENT ET FIN DE GARDE A VUE',
+    b:(f,o) => [...AU, '@cadreG', vuG(o), ...(o.etr ? ['@langue'] : []), "Faisons comparaître devant nous {mec.id}, gardé(e) à vue depuis le [date de début de la mesure@d] à [heure de début de la mesure@h]", `Cette mesure étant l'unique moyen de parvenir à l'un au moins des objectifs de l'article 62-2 ${CPP}, en l'espèce : ${OBJ62}`, "AUDITIONS§Lui rappelons qu'il (elle) a été entendu(e) : [auditions, dates et heures, avec ou sans avocat@t]", "REPOS§Qu'il (elle) a été laissé(e) au repos le reste du temps et a pu s'alimenter : [dates et heures des repas@t]", ...(min(o) ? ['@replegaux'] : ['@avProche']), ...(o.prot ? ['@protec'] : []), '@avMed','@avAv','@entretien', "FOUILLE§Indiquons que l'intéressé(e) [fouille intégrale:n'a pas fait l'objet|a fait l'objet] d'une fouille intégrale et [investigations corporelles internes:n'a pas fait l'objet|a fait l'objet] d'investigations corporelles internes", 'FIN DE MESURE§Lui notifions la fin de la mesure', '@suiteGav', `Lui donnons connaissance des dispositions de l'article 77-2 ${CPP}, si aucune décision n'est prise sur l'action publique à l'issue de la mesure`, "Sa fouille lui est restituée, à l'exception des objets saisis : [restitution de la fouille:restitution complète|restitution partielle]", '@lecture', SF(o)]},
+  alib:{n:'Notification des droits, audition libre', d:"Suspect majeur ou mineur, puni ou non d'emprisonnement", g:'Garde à vue', ic:'📋', roles:['mec'], opts:[{k:'peine', l:"Infraction punie d'emprisonnement", v:[['oui','Oui'],['non','Non']]}, P_AGE, ...P_PLUS], obj:'NOTIFICATION DES DROITS - AUDITION LIBRE',
+    b:(f,o) => [...AU, '@cadreL', vuL(o), ...(o.etr ? ['@langue'] : []), "Faisons comparaître devant nous {mec.id}, qui nous déclare", '@venue', ...droitsL(o), '@lecture', SF(o)]}
+};
+/* ================= Cadres légaux ================= [nom, paragraphes, aide affichée] */
+const MANDAT = (n) => `Agissant en vertu et pour l'exécution du ${n} décerné le [date du mandat@d] par [magistrat mandant et juridiction] à l'encontre de {mec.id}, pour les faits de {infraction}`;
+const CADRES = [
+  ['Flagrant délit', ["Dès lors, agissant en flagrant délit", `Vu les articles 53 et suivants ${CPP}`], "Crime ou délit qui se commet ou vient de se commettre, clameur publique, objets, traces ou indices. Art. 53 : 8 jours sans discontinuer, prolongeables par le procureur."],
+  ['Enquête préliminaire', ["Dès lors, agissant en enquête préliminaire", `Vu les articles 75 et suivants ${CPP}`], "D'office ou sur instructions du procureur. Perquisition et saisie : assentiment écrit ou autorisation du JLD (art. 76)."],
+  ['Commission rogatoire', ["Agissant en exécution de la commission rogatoire n° [n° de commission rogatoire] délivrée le [date de la commission rogatoire@d] par [juge d'instruction mandant]", `Vu les articles 151 et suivants ${CPP}`], "Actes délégués par le juge d'instruction, dans la limite des faits visés."],
+  ['Appréhension par un tiers (art. 73)', ["Dès lors, agissant en flagrant délit", `Vu les articles 53 et suivants et l'article 73 ${CPP}`], "Auteur d'un crime ou d'un délit flagrant puni d'emprisonnement, appréhendé par un particulier et conduit devant l'OPJ le plus proche."],
+  ['Ordre à comparaître (art. 61 ou 78)', ["Agissant sur autorisation du procureur de la République en date du [date de l'autorisation@d], aux fins de comparution par la force publique de {mec.id}", `Vu [fondement de l'ordre à comparaître:l'article 61|l'article 78] ${CPP}`], "Art. 61 en flagrance, art. 78 en préliminaire. L'article 78 seul ne permet pas de pénétrer dans un domicile."],
+  ['Mandat de recherche', [MANDAT('mandat de recherche'), `Vu les articles 122, 134 et 135-1 et [fondement du mandat de recherche:l'article 70 (flagrance)|l'article 77-4 (préliminaire)|l'article 131 (instruction)] ${CPP}`], "La personne découverte est placée en garde à vue par l'OPJ du lieu de découverte. Domicile : entre 6 h et 21 h (art. 134)."],
+  ["Mandat d'amener", [MANDAT("mandat d'amener"), `Vu les articles 122 et suivants, 133-1 et 134 ${CPP}`], "Conduite immédiate devant le magistrat, sinon rétention de 24 h au plus avec droits de l'article 133-1. Domicile : entre 6 h et 21 h."],
+  ["Mandat d'arrêt", [MANDAT("mandat d'arrêt"), `Vu les articles 122 et suivants, 133, 133-1 et 134 ${CPP}`], "Présentation dans les 24 h de l'arrestation, droits de l'article 133-1. Domicile : entre 6 h et 21 h."],
+  ['Mandat de comparution', [MANDAT('mandat de comparution'), `Vu les articles 122 et suivants ${CPP}`], "Simple mise en demeure de se présenter : aucune coercition."],
+  ["Mandat d'arrêt européen", ["Agissant en vertu et pour l'exécution du mandat d'arrêt européen émis le [date du mandat@d] par [autorité judiciaire d'émission] à l'encontre de {mec.id}", `Vu les articles 695-11 et suivants et 695-26 et suivants ${CPP}`], "Présentation au procureur général dans les 48 h (art. 695-27)."],
+  ['Condamnation à exécuter (716-5)', ["Agissant en vertu et pour l'exécution de [décision:l'extrait de jugement|l'extrait d'arrêt] rendu le [date de la décision de condamnation@d] par [juridiction de condamnation], portant condamnation de {mec.id} à [peine prononcée]", `Vu l'article 716-5 ${CPP}`], "Arrestation pour exécution d'une peine d'emprisonnement ou de réclusion : rétention de 24 h au plus."],
+  ['Découverte de cadavre (74)', ["Agissant en matière de découverte de cadavre, la cause de la mort étant [cause de la mort:inconnue|suspecte]", `Vu l'article 74 ${CPP}`], "Mort violente ou non, de cause inconnue ou suspecte. Avis immédiat au procureur ; sur ses instructions, actes des articles 56 à 62 pendant 8 jours, puis formes de la préliminaire. Pas de garde à vue dans ce cadre."],
+  ['Personne grièvement blessée (74)', ["Agissant à la suite de la découverte d'une personne grièvement blessée, la cause de ses blessures étant [cause des blessures:inconnue|suspecte]", `Vu l'article 74, dernier alinéa, ${CPP}`], "Même régime que la découverte de cadavre."],
+  ['Disparition (74-1)', ["Agissant sur instructions du procureur de la République aux fins de découvrir la personne disparue", `Vu l'article 74-1 ${CPP}`], "Disparition d'un mineur ou d'un majeur protégé, ou disparition inquiétante ou suspecte d'un majeur. Actes des articles 56 à 62 pendant 8 jours, puis formes de la préliminaire."],
+  ['Personne en fuite (74-2)', ["Agissant sur instructions du procureur de la République aux fins de rechercher et de découvrir {mec.id}, personne en fuite", `Vu l'article 74-2 ${CPP}`], "Personne visée par un mandat d'arrêt ou une condamnation, entre autres cas listés par l'article. Actes des articles 56 à 62."],
+  ['Information, causes de la mort (80-4)', ["Agissant en exécution de la commission rogatoire n° [n° de commission rogatoire] délivrée le [date de la commission rogatoire@d] par [juge d'instruction mandant], dans l'information pour recherche des causes de la mort ou de la disparition", `Vu les articles 80-4 et 151 et suivants ${CPP}`], "Information ouverte par le procureur ; actes sur commission rogatoire."],
+  ['Criminalité organisée (706-73)', ["Agissant en [enquête:enquête de flagrance|enquête préliminaire|exécution d'une commission rogatoire] portant sur une infraction relevant de la criminalité et de la délinquance organisées", `Vu [articles du cadre:les articles 53 et suivants|les articles 75 et suivants|les articles 151 et suivants] et les articles 706-73 et suivants ${CPP}`], "S'ajoute au cadre d'enquête. La garde à vue dérogatoire (art. 706-88) n'est pas couverte par les modèles de cette app."]
+];
+V.cadre = {t:'Cadre légal', b:true, liste:true, o:CADRES};
+V.cadreG = {t:"Cadre d'enquête", b:true, o:[
+  ['Flagrance', ["Poursuivant l'enquête de flagrance", `Vu les articles 53 et suivants ${CPP}`]],
+  ['Préliminaire', ["Poursuivant l'enquête préliminaire", `Vu les articles 75 et suivants et l'article 77 ${CPP}`]],
+  ['Commission rogatoire', ["Agissant en exécution de la commission rogatoire n° [n° de commission rogatoire] délivrée le [date de la commission rogatoire@d] par [juge d'instruction mandant]", `Vu les articles 151 et suivants et l'article 154 ${CPP}`]],
+  ['Mandat de recherche', ["Agissant en vertu et pour l'exécution du mandat de recherche décerné le [date du mandat@d] par [magistrat mandant et juridiction]", `Vu les articles 122, 134 et 135-1 ${CPP}`]]]};
+V.cadreL = {...V.cadreG, o:V.cadreG.o.slice(0,3)}; delete V.cadreE;
+V.percadre.o.push(
+  ['Causes de la mort (74)', ["Agissant sur instructions du procureur de la République, dans l'enquête aux fins de recherche des causes de la mort", `Vu les articles 56 à 62 et 74 ${CPP}`]],
+  ['Disparition (74-1)', ["Agissant sur instructions du procureur de la République aux fins de découvrir la personne disparue", `Vu les articles 56 à 62 et 74-1 ${CPP}`]],
+  ['Personne en fuite (74-2)', ["Agissant sur instructions du procureur de la République aux fins de découvrir la personne en fuite", `Vu les articles 56 à 62 et 74-2 ${CPP}`]]);
+Object.assign(V, {
+  notifM:{t:'Notification du mandat', m:'NOTIFICATION', o:[
+    ['Reconnaît', ["Exhibons à l'intéressé(e) le mandat dont nous sommes porteurs et lui en remettons copie ; il (elle) nous déclare : « Le mandat que vous me présentez s'applique bien à ma personne. J'en reçois notification et copie »"]],
+    ['Conteste', ["Exhibons à l'intéressé(e) le mandat dont nous sommes porteurs et lui en remettons copie ; il (elle) nous déclare : « [observations sur le mandat@t] »"]]]},
+  avisParq:{t:'Avis au procureur de la République', m:'AVIS PARQUET', o:[['Avisé', ["Informons immédiatement [magistrat du parquet] à [heure de l'avis au parquet@h], qui nous donne pour instructions : [instructions du parquet@t]"]], ["Avis fait par l'OPJ", ["Mentionnons que {opj}, Officier de Police Judiciaire, informe [magistrat du parquet] à [heure de l'avis au parquet@h], qui donne pour instructions : [instructions du parquet@t]"]]]},
+  deces:{t:'Constatation du décès', m:'DECES', o:[
+    ['Obstacle médico-légal', ["[médecin ayant constaté le décès] constate le décès à [heure du constat de décès@h] et délivre un certificat mentionnant un obstacle médico-légal à l'inhumation"]],
+    ["Pas d'obstacle", ["[médecin ayant constaté le décès] constate le décès à [heure du constat de décès@h] et délivre un certificat ne mentionnant pas d'obstacle médico-légal"]],
+    ['Médecin requis', ["Requérons [médecin requis] aux fins d'examen du corps et de détermination des causes de la mort", "Le médecin constate le décès à [heure du constat de décès@h] et conclut : [conclusions du médecin@t]"]]]},
+  idDef:{t:'Identité du défunt', o:[
+    ['Établie', ["Le défunt est identifié comme étant {def.id}, au moyen de [moyen d'identification]"]],
+    ['Non établie', ["L'identité du défunt n'étant pas établie, sollicitons un relevé d'empreintes et de tout élément permettant son identification"]]]},
+  corps:{t:'Transport du corps', o:[
+    ['Institut médico-légal', ["Sur instructions du magistrat, requérons [société de pompes funèbres], au visa de l'article R. 642-1 du Code Pénal, aux fins de transport du corps à l'institut médico-légal de [ville de l'institut]"]],
+    ['Chambre funéraire', ["Requérons [société de pompes funèbres], au visa de l'article R. 642-1 du Code Pénal, aux fins de transport du corps à la chambre funéraire de [ville de la chambre funéraire]"]],
+    ['Laissé à la famille', ["Avec l'accord du magistrat, le corps est laissé à la disposition de la famille"]]]},
+  famille:{t:'Avis à la famille', m:'AVIS FAMILLE', o:[['Faite', ["Avisons du décès [proche avisé, lien et téléphone] à [heure de l'avis à la famille@h]"]], ['Présente sur place', ["Mentionnons la présence sur les lieux de [proche avisé, lien et téléphone], informé(e) du décès"]], ['À faire', ["Mentionnons que la famille n'a pu être avisée, [diligences accomplies@t]"]]]},
+  conserv:{t:'Mesures conservatoires', o:[['Lieux fermés', ["Assurons la fermeture des lieux ; les clés sont [destination des clés]"]], ['Remis à un tiers', ["Laissons les lieux à la garde de [gardien des lieux]"]], ['Sans objet', []]]},
+  dispCat:{t:'Nature de la disparition', b:true, o:[
+    ['Mineur', ["La personne disparue est mineure", `Vu l'article 74-1 ${CPP}`]], ['Majeur protégé', ["La personne disparue est un majeur protégé", `Vu l'article 74-1 ${CPP}`]],
+    ['Majeur, inquiétante', ["La disparition présente un caractère inquiétant ou suspect eu égard aux circonstances, à l'âge ou à l'état de santé de la personne, à savoir [éléments inquiétants@t]", `Vu l'article 74-1 ${CPP}`]]]},
+  fprDisp:{t:'Inscription au FPR', m:'FPR', o:[['Effectuée', ["Procédons à l'inscription de {dis} au Fichier des Personnes Recherchées à [heure de l'inscription au FPR@h]"]], ["Faite par l'OPJ", ["Mentionnons que l'inscription au Fichier des Personnes Recherchées est effectuée par {opj}, Officier de Police Judiciaire"]], ['Pas encore', ["Mentionnons que l'inscription au Fichier des Personnes Recherchées n'est pas effectuée à ce stade"]]]}
+});
+const CADREM = {rech:5, amen:6, arr:7, comp:8, mae:9, cond:10};
+const PART = {
+  mandat:{n:"Exécution d'un mandat", d:'Recherche, amener, arrêt, comparution, européen, peine', g:'Cadres particuliers', ic:'📜', roles:['mec'],
+    opts:[{k:'st', l:'Titre à exécuter', v:[['rech','Recherche'],['amen','Amener'],['arr','Arrêt'],['comp','Comparution'],['mae','Européen'],['cond','Condamnation']]}, {k:'res', l:'Résultat', v:[['oui','Exécuté'],['non','Infructueux']]}, {k:'etr', l:'Étranger (interprète, consulat)', sw:1}],
+    obj:o => o.res === 'non' ? "RECHERCHES INFRUCTUEUSES - EXECUTION DE MANDAT" : o.st === 'cond' ? "EXECUTION D'UNE DECISION DE JUSTICE" : o.st === 'mae' ? "EXECUTION D'UN MANDAT D'ARRET EUROPEEN" : 'NOTIFICATION DE MANDAT ' + ({rech:'DE RECHERCHE', amen:"D'AMENER", arr:"D'ARRET", comp:'DE COMPARUTION'})[o.st],
+    b:(f,o) => ["Étant de service", "{controle}", "{assiste}", "{tenue}", '@cadre=' + CADREM[o.st], "Nous transportons {lieu}, où étant à [heure d'arrivée@h]", "Énonçons nos qualités et l'objet de notre visite",
+      ...(o.res === 'non' ? ["Sommes reçus par [personne présente et qualité], à qui nous exhibons la pièce de justice dont nous sommes porteurs", "Cette personne nous déclare : « [déclaration sur l'absence de l'intéressé@t] »", ...(o.st === 'comp' ? [] : ["En sa présence constante et effective, visitons les lieux, composés de [composition des lieux@t]"]), "Constatons que l'intéressé(e) n'est pas présent(e)", "Notre enquête de voisinage révèle que [résultat de l'enquête de voisinage@t]", "{cloture}", '#2', 'AVIS MAGISTRAT§De même suite', "Informons [magistrat mandant et juridiction] des recherches infructueuses à [heure de l'avis au magistrat@h]", "Dont mention", '#1']
+      : ['@identif', ...(o.etr ? ['@langue'] : []), ...(o.st === 'cond' ? ["NOTIFICATION§Donnons connaissance à l'intéressé(e) de la décision à exécuter"] : ['@notifM']),
+        ...(o.st === 'comp' ? ["L'intéressé(e) s'engage à se présenter devant le magistrat le [date de comparution@d] à [heure de comparution@h]", '@lecture', '#5'] : [
+        "ARRESTATION§Procédons à l'arrestation de l'intéressé(e) à [heure d'arrestation@h] [lieu précis de l'arrestation]", '@menottage', '@palpation',
+        ...(o.st === 'rech' ? ["Informons l'intéressé(e) qu'il (elle) est conduit(e) devant l'Officier de Police Judiciaire aux fins de placement en garde à vue"] :
+          [`DROITS§Informons l'intéressé(e), dans une langue qu'il (elle) comprend, de ses droits pendant la rétention${o.st === 'amen' || o.st === 'arr' ? `, en application de l'article 133-1 ${CPP}` : o.st === 'mae' ? `, en application de l'article 695-27 ${CPP}` : ''} : faire prévenir un proche ou toute autre personne qu'il (elle) désigne, être examiné(e) par un médecin et être assisté(e) par un avocat`, '@proche', ...(o.etr ? ['@consulat'] : []), '@medecin', '@avocat']),
+        '@retour', '@lecture', '#5', 'AVIS MAGISTRAT§De même suite', `Informons ${o.st === 'mae' ? '[procureur général compétent]' : '[magistrat mandant et juridiction]'} ${o.st === 'amen' || o.st === 'arr' ? "et le procureur de la République du lieu d'arrestation " : ''}à [heure de l'avis au magistrat@h], qui nous donne pour instructions : [instructions du magistrat@t]`, "Dont mention", '#1', '&fpr'])])]},
+  cadavre:{n:'Découverte de cadavre', d:'Art. 74 : avis parquet, constatations, corps', g:'Cadres particuliers', ic:'🕯', obj:'SAISINE - DECOUVERTE DE CADAVRE', roles:['def','req'],
+    b:f => [...DEBUT, '@origine=0', "Prenons attache avec {req.id}, qui nous déclare que [déclarations du requérant@t]", "Notons la présence de [services de secours sur place]", '@cadre=11', '@deces', '@idDef', '@avisParq', "Préservons les lieux en [mesures de préservation des lieux@t]",
+      "LIEUX§Il s'agit de [description des lieux, du général au particulier@t]", ...faitsF(f, "[état des accès, serrures et éclairage@t]"), "CORPS§Le corps se trouve [emplacement précis du corps], [position du corps:sur le dos|sur le ventre|sur le côté droit|sur le côté gauche|assis|suspendu]", "Son orientation est la suivante : [orientation et distances par rapport à des points fixes@t]", "Le défunt porte [description des vêtements@t]", "Relevons sur le corps [traces et blessures apparentes, rigidité, lividités@t]", "À proximité immédiate du corps se trouvent [objets, médicaments, écrits à proximité@t]", "Nos constatations [signes de lutte ou d'effraction:ne révèlent aucun signe de lutte ou d'effraction|révèlent des signes de lutte ou d'effraction]",
+      ...(f.extra?.length ? f.extra : ['@pts']), '@corps', '@famille', '@conserv', '@opjavis', ...FIN, ...annexe('[documents annexés:le certificat de décès|les photographies des lieux|les réquisitions]')]},
+  disp:{n:'Disparition inquiétante', d:'Art. 74-1 : signalement, recherches, FPR', g:'Cadres particuliers', ic:'🧭', obj:'SAISINE - DISPARITION INQUIETANTE', roles:['dis','req'],
+    b:f => ["Étant de service", "Agissant conformément aux instructions permanentes de {autorite}", "{assiste}", "Constatons que se présente {req.id}, qui nous signale la disparition de {dis.id}", ...faitsF(f, []), "CIRCONSTANCES§La personne a été vue pour la dernière fois le [dernière vue, date et heure] à [dernier lieu connu]", "Les circonstances de la disparition sont les suivantes : [circonstances de la disparition@t]", '@dispCat', "SIGNALEMENT§Son signalement est le suivant : [taille, corpulence, cheveux, yeux, signes particuliers@t]", "Au moment de sa disparition, elle portait [vêtements portés@t]", "SANTE§Son état de santé et ses traitements sont les suivants : [santé et traitements@t]", "Elle est susceptible de se rendre à [lieux et personnes fréquentés@t]", "Elle dispose de [téléphone, véhicule, moyens de paiement@t]", "RECHERCHES§Les vérifications suivantes sont effectuées : [domicile, hôpitaux, entourage, dernier lieu connu@t]", '@avisParq', '@fprDisp', '@opjavis', "Le requérant nous remet une photographie récente de la personne disparue", ...FIN, ...annexe('la photographie de la personne disparue')]}
+};
+
+/* Ordre d'affichage : les essentiels d'abord */
+M.interp.g = M.constat.g = M.surv.g = 'Essentiels'; delete M.temoin;
+{ const v = {...M}; Object.keys(M).forEach(k => delete M[k]);
+  Object.assign(M, {interp:v.interp, fouille:ESS.fouille, constat:v.constat, perqui:ESS.perqui, audition:ESS.audition, surv:v.surv}, GAV, PART, v); }
+const defOpt = k => Object.fromEntries((M[k].opts||[]).map(p => [p.k, p.sw ? false : p.v[0][0]]));
+
+/* ---------- Formules à insérer ---------- */
+const F = [
+  ['Début', ["Étant de service","{assiste}","{tenue}",'@patrouille','@origine',"Nous transportons sur les lieux, où étant à [heure d'arrivée@h]"]],
+  ['Cadre juridique', ['@cadre','@cadreci',"*Vu l'article 73 du Code de Procédure Pénale","Vu l'article 78-3 du Code de Procédure Pénale, l'intéressé étant conduit au service aux fins de vérification d'identité"]],
+  ['Personnes', ["Prenons attache avec {vic.id}","Prenons attache avec {req.id}","Prenons attache avec {tem.id}, qui nous déclare : [déclarations du témoin@t]",'@identif',"SIGNALEMENT§L'auteur est décrit comme suit : [signalement@t]"]],
+  ['Interpellation', ["INTERPELLATION§Interpellons l'individu à [heure d'interpellation@h] [lieu précis de l'interpellation], pour les faits de {infraction}",'@menottage','@palpation',"L'individu nous déclare spontanément : « [propos spontanés@t] »","Appréhendons [objet] aux fins de remise ultérieure à l'Officier de Police Judiciaire","L'individu tente de se soustraire à son interpellation en [actes de résistance@t]"]],
+  ['Constatations', ["CONSTATATIONS§Constatons [constatations@t]",'@pts','@video',"Constatons l'absence de blessure visible","Faisons appel aux Sapeurs-Pompiers, qui prennent en charge [personne prise en charge] à [heure de prise en charge@h]"]],
+  ['Audition', [{k:'q', q:'', r:''},'@langue','@avPres','@avFin','@enreg','@lecture','#3']],
+  ['Fouille et saisie', ['@decouv',"Dans [emplacement précis], découvrons [objet découvert], que nous plaçons sous scellé [type de scellé:fermé|ouvert|découvert] numéro [n° du scellé]",'@vehcadre','@fpers']],
+  ['Fin et mentions', ['@opjavis','@plainteV','@retour',"{cloture}",'#2','&fpr',mention("Mentionnons que [mention@t]"),annexe("[pièces annexées@t]"),mention("Mentionnons que [porteur de la caméra] est porteur d'une caméra-piéton et que les images sont à la disposition de l'enquêteur"),mention("Mentionnons que l'ensemble de l'équipage se réserve le droit de déposer plainte")]]
+];
+
+/* ---------- Dossier ---------- */
+const auj = () => { const d = new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; };
+const mnt = () => { const d = new Date(); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const pers = (role, o={}) => ({id:'p'+(uid++)+Math.random().toString(36).slice(2,5), role, sexe:'M', nom:'', pre:'', ddn:'', ln:'', nat:'Française', prof:'', adr:'', tel:'', ...o});
+function dossier(key, R, f, o){
+  f = f || {}; const m = M[key]; o = {...defOpt(key), ...(o||{})}; if (min(o)) o.prot = false;
+  const D = {fill:{}, id:'d'+Date.now()+Math.random().toString(36).slice(2,5), mod:key, opt:o, maj:Date.now(), src:f.type ? 'InterPS' : '', eq:JSON.parse(JSON.stringify(R.equipe)),
+    meta:{num:'', date:f.date||auj(), heure:f.debut||mnt(), lieu:f.lieu||'', affaire:'', infraction:f.infraction||'', objet:typeof m.obj === 'function' ? m.obj(o) : m.obj, indicatif:f.indicatif||R.indicatif, equipe:f.equipe||'', opj:f.opjNom||''},
+    pers:(f.pers||[]).map(p => pers(p.role, p)), blocks:[]};
+  const garde = s => !(typeof s === 'string' && f.type && f.type !== 'ci' && ((/\{req/.test(s) && !D.pers.some(p=>p.role==='req')) || (/\{vic/.test(s) && !D.pers.some(p=>p.role==='vic'))));
+  D.blocks = m.b(f, o).filter(garde).map(bloc);
+  if (f.opjH) D.fill["heure de l'avis OPJ@h"] = heureL(f.opjH);
+  if (f.fin) D.fill['heure de fin@h'] = heureL(f.fin);
+  if (f.opjInstr) { D.fill['instructions reçues@t'] = f.opjInstr; const o = D.blocks.find(b => b.v === 'opjavis'); if (o) o.i = 2; }
+  if (f.type) {
+    /* Rien de la fiche ne se perd : ce que le modèle n'a pas repris est ajouté, repéré « à replacer » */
+    const tout = D.blocks.map(b => b.x||'').join('\n'), plus = [];
+    const cite = r => new RegExp('\\{' + r + '\\.id\\}').test(tout) || D.blocks.some(b => b.v === 'identif') && r === 'mec' || D.blocks.some(b => b.v === 'idDef') && r === 'def';
+    [['def','le défunt'],['dis','la personne disparue'],['vic','la victime'],['req','le requérant'],['tem','le témoin']].forEach(([r,l]) => { if (D.pers.some(p => p.role === r) && !cite(r)) plus.push(`Relevons l'identité suivante, ${l} : {${r}.id}`); });
+    if (D.pers.some(p => p.role === 'mec') && !cite('mec') && !/\{mec/.test(tout)) plus.push("Relevons l'identité du mis en cause : {mec.id}");
+    if (f.type !== 'avp') D.pers.filter(p => p.role === 'aut').forEach(p => plus.push('Relevons la présence de ' + identite(p)));
+    [...f.docs, ...f.extra].forEach(x => { if (!tout.includes(x)) plus.push(x); });
+    plus.push(...f.reste.map(x => x.replace(/\.\s*$/,'')));
+    const o = D.blocks.findIndex(b => b.v === 'opjavis'), i = o >= 0 ? o : Math.max(0, D.blocks.findIndex(b => b.k === 's') - 1);
+    D.blocks.splice(i, 0, ...plus.map(x => ({...bloc(x), rep:true})));
+  }
+  return D;
+}
+const affaire = D => D.meta.affaire || (ofRole(D,'def').length || D.mod === 'cadavre' ? 'DECOUVERTE DE CADAVRE' + ofRole(D,'def').map(p => ' - ' + nomCourt(p)).join('') : ofRole(D,'dis').length || D.mod === 'disp' ? 'DISPARITION' + ofRole(D,'dis').map(p => ' DE ' + nomCourt(p)).join('') : ofRole(D,'mec').length ? 'C/' + liste(ofRole(D,'mec').map(nomCourt)) : D.pers.length || D.mod === 'plainte' || D.mod === 'constat' ? 'C/X' : '');
+
+/* Un bloc -> paragraphes */
+function paras(b, R, D){
+  if (b.k === 't') return [{x:b.x, b:b.b, m:b.m}];
+  if (b.k === 's') return [{sig:b.s}];
+  if (b.k === 'q') return !b.q && !b.r ? [{choix:'Question et réponse', x:''}] : [{x:`Question : ${b.q||'…'}`, lit:true}, {x:`Réponse : « ${b.r||'…'} »`, lit:true}];
+  if (b.k === 'v') { const v = V[b.v]; return b.i == null ? [{choix:v.t, x:''}] : v.o[b.i][1].map((x,j) => ({x, b:v.b, m:j ? '' : v.m||''})); }
+  if (b.k === 'f') { const l = ofRole(D,'mec'); if (!l.length) return [{choix:'Recherches FPR (ajoutez un mis en cause)', x:''}];
+    return l.flatMap(p => { const r = b.r[p.id]; if (r === 'x') return []; const q = `${nomCourt(p)}${p.ddn ? ` ${p.sexe==='F'?'née':'né'} le ${dateF(p.ddn)}` : ''}`;
+      if (!r) return [{choix:'Résultat FPR – ' + nomCourt(p), x:''}];
+      return [{x:'De même suite', m:'MENTION'}, {x:`Après interrogation du Fichier des Personnes Recherchées par nous-même, dûment habilité à consulter ce fichier, il appert que ${q} ${r==='n' ? "ne fait l'objet d'aucune recherche de la part de l'autorité judiciaire ou administrative quant à présent" : `fait l'objet de la fiche de recherche n° [n° de fiche FPR], conduite à tenir : [conduite à tenir FPR]`}`}, {x:'Dont mention'}, {sig:1}]; }); }
+  return [];
+}
+const qualS = R => R.red.qual === 'OPJ' ? "L'OPJ" : "L'APJ";
+const SIG = {1:R=>['', qualS(R)], 2:(R,D)=>[D && !nbA(D) ? '' : 'LES ASSISTANTS', qualS(R)], 3:R=>["L'INTERESSÉ(E)", qualS(R)], 4:R=>["L'INTERESSÉ(E)", "L'INTERPRETE", qualS(R)], 5:(R,D)=>D && !nbA(D) ? ["L'INTERESSÉ(E)", qualS(R)] : ["L'INTERESSÉ(E)", 'LES ASSISTANTS', qualS(R)]};
+function habille(t, R, fin){
+  t = t.trim(); if (!t) return '';
+  if (R.tirets === 'sans') return /[.!?»:;,]$/.test(t) ? t : t + (fin ? ',' : '.');
+  const p = /[.!?»:;,]$/.test(t) ? t : t + (fin ? ',' : '.');
+  return R.tirets === 'espace' ? `--- ${p}\u00a0---` : `---${p}---`;
+}
+const VIRG = /^(Poursuivant l'enq|Informons immédiatement l'int.*déclare$|Avant toute audition|Étant de service|Étant au service|Dès lors|De même suite|Vu l|Agissant|Assisté|Tous |Revêtu|En équipage|De patrouille|Nous trouvant)/;
+function compile(D, R){
+  const out = [];
+  D.blocks.forEach(b => paras(b, R, D).forEach(p => {
+    if (p.sig) { out.push({sig:SIG[p.sig](R, D)}); return; }
+    const t = p.choix ? `[${p.choix} : à préciser]` : p.lit ? p.x : plat(segs(p.x, R, D));
+    if (t.trim()) out.push({t:habille(t, R, VIRG.test(t)), b:p.b, m:p.m||'', manque:!!p.choix});
+  }));
+  return out;
+}
+function manques(D, R){
+  const l = []; const vu = new Set();
+  D.blocks.forEach(b => {
+    if (b.k === 'v' && b.i == null) { l.push({b:b.id, k:'var', l:V[b.v].t}); return; }
+    paras(b, R, D).forEach(p => { if (p.choix) { l.push({b:b.id, k:b.k === 'q' ? 'qr' : 'fpr', l:p.choix}); return; }
+      if (p.sig || p.lit) return; segs(p.x, R, D).forEach(s => { if (!s.k) return; const c = s.k + (s.raw||s.key); if (vu.has(c)) return; vu.add(c); l.push({b:b.id, k:s.k, raw:s.raw, key:s.key, l:s.l, t:s.t, o:s.o}); }); });
+  });
+  return l;
+}
+function incipit(D, R){
+  const [y] = (D.meta.date||auj()).split('-').map(Number), r = R.red;
+  return {an:`L'an ${anL(y)},`, jour:`Le ${jourL(D.meta.date||auj())}, à ${heureL(D.meta.heure)||'[heure]'}`, nous:`Nous, ${R.rio ? 'matricule ' + (r.rio||'…') : r.nom||'…'}`, grade:UP(r.grade), fct:`En fonction ${r.service||'…'}`,
+    qual:`${r.qual === 'OPJ' ? 'OFFICIER' : 'AGENT'} DE POLICE JUDICIAIRE en résidence à ${UP(r.res)}`};
+}
+function numero(D, R){ return `${R.code ? R.code + '/' : ''}${D.meta.num || '…'}`; }
+
+/* ---------- Lecture d'une fiche InterPS (.txt) ---------- */
+const hm = s => { const m = /(\d{1,2})h(\d{2})/.exec(s||''); return m ? `${p2(m[1])}:${m[2]}` : ''; };
+const iso = s => { const m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(s||''); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+function lireId(s){
+  const p = {}; let r = s.trim().replace(/\.$/, ''); let m;
+  if (/identité non renseignée/.test(r) || !r) return null;
+  if ((m = /, tél\. ([\d+ .\/-]+)/.exec(r))) { p.tel = m[1].trim(); r = r.replace(m[0], ''); }
+  if ((m = /, demeurant (.+)$/.exec(r))) { p.adr = m[1]; r = r.slice(0, m.index); }
+  if ((m = /, de nationalité ([^,]+)/.exec(r))) { p.nat = m[1].trim(); r = r.slice(0, m.index); }
+  if ((m = /, né(?:\(e\)|e)?(?: le (\d\d\/\d\d\/\d{4}))?(?: à (.+))?$/.exec(r))) { p.ddn = iso(m[1]); p.ln = m[2]||''; r = r.slice(0, m.index); }
+  if ((m = /, sexe ([MF])/.exec(r))) { p.sexe = m[1]; r = r.slice(0, m.index); }
+  r = r.replace(/ \(nom d'usage [^)]*\)/, '');
+  const w = r.split(/\s+/); let i = 0; while (i < w.length - 1 && w[i] === w[i].toUpperCase()) i++; if (!i) i = 1;
+  p.nom = w.slice(0,i).join(' '); p.pre = w.slice(i).join(' ');
+  return p;
+}
+const CI_IDX = [[/alinéas 1 à 6/,0],[/alinéa 7/,1],[/alinéa 8/,2],[/alinéa 9/,3],[/78-2-2/,4],[/L\. 812-2/,5]];
+function lireInterPS(txt){
+  const L = txt.replace(/\r/g,'').split('\n'); const f = {pers:[], docs:[], extra:[], reste:[], avp:[], sejour:[], verif:[], motifs:[], elements:[]};
+  if (!/RAPPORT D'INTERVENTION/.test(txt)) return null;
+  f.type = /CONTRÔLE D'IDENTITÉ/.test(L[0]) ? 'ci' : /ACCIDENT/.test(L[0]) ? 'avp' : 'ps';
+  let sec = 'tete', last = null, m;
+  const ph = s => s.trim().replace(/\.$/, '').replace(/\bOUI\b/g,'oui').replace(/: NON\b/g,': non');
+  for (let i = 1; i < L.length; i++) {
+    const s = L[i]; const t = s.trim(); if (!t || /^[═─]+$/.test(t)) continue;
+    if (/^─{3,}$/.test((L[i+1]||'').trim()) && t === t.toUpperCase()) { sec = t; last = null; continue; }
+    if (sec === 'tete') {
+      if ((m = /^Date : (.+)/.exec(t))) f.date = iso(m[1]);
+      else if ((m = /^Début d'intervention : (.+)/.exec(t))) f.debut = hm(m[1]);
+      else if ((m = /^Fin d'intervention : (.+)/.exec(t))) f.fin = hm(m[1]);
+      else if ((m = /^Lieu : (.+)/.exec(t))) { if (!/non renseigné/.test(m[1])) f.lieu = (/^\d/.test(m[1]) ? 'au ' : '') + m[1], last = 'lieu'; }
+      else if (/^Coordonnées GPS/.test(t)) last = null;
+      else if ((m = /^Équipage : (.+)/.exec(t))) { if (/^[A-Z]{2,5}[ -]?\d+ ?[A-Z]?$/.test(m[1].trim())) f.indicatif = m[1].trim(); else f.equipe = m[1]; last = null; }
+      else if (last === 'lieu') f.lieu += ', ' + t;
+      continue;
+    }
+    if (/^AVIS OPJ/.test(sec)) {
+      if ((m = /^Avis OPJ : OUI(?: – (.+?))?(?:, avisé à (\d\dh\d\d))?\.?$/.exec(t))) { f.opjNom = m[1]||''; f.opjH = hm(m[2]); }
+      else if (/^Avis OPJ : NON/.test(t)) f.opjNon = true;
+      else if ((m = /^Instructions reçues : (.+)/.exec(t))) { f.opjInstr = ph(m[1]); last = 'opj'; }
+      else if ((m = /^Observations \/ suites : (.+)/.exec(t))) { f.reste.push(m[1]); last = 'reste'; }
+      else if (/^Fin d'intervention validée/.test(t)) last = null;
+      else if (last === 'opj') f.opjInstr += ' ' + ph(t); else if (last === 'reste') f.reste.push(t);
+      continue;
+    }
+    if (/^Rappel|^Art\. L\. 812-1/.test(t)) continue;
+    if (f.type === 'ci') {
+      if (/^CADRE/.test(sec)) {
+        if (/^Contrôle d'identité effectué/.test(t)) { const c = CI_IDX.find(([r]) => r.test(t)); if (c) f.ciIdx = c[1]; }
+        else if ((m = /^Raison\(s\) plausible\(s\) de soupçonner que la personne (.+)/.exec(t))) f.motifs.push('Vu les raisons plausibles de soupçonner que la personne ' + ph(m[1]));
+        else if ((m = /^(Éléments objectifs|Circonstances caractérisant[^:]*|Circonstances du contrôle|Lieu \/ point de passage|Infractions visées|Lieux et période|Éléments objectifs ext[^:]*) : (.+)/.exec(t))) f.elements.push(/^(Infr|Lieu)/.test(m[1]) ? `${m[1]} : ${ph(m[2])}` : 'Constatons que ' + m[2].charAt(0).toLowerCase() + ph(m[2]).slice(1));
+        else if (/^Réquisitions écrites/.test(t)) f.elements.push(ph(t));
+        else f.elements.push(ph(t));
+      } else if (/^PERSONNE CONT/.test(sec)) { const p = lireId(t); if (p) f.pers.push({role:'mec', ...p}); else f.reste.push(t); }
+      else if (/^JUSTIFICATION/.test(sec)) {
+        if ((m = /^Présente : (.+)/.exec(t))) f.docs.push("L'intéressé nous présente le document suivant : " + ph(m[1]));
+        else if (/^Ne présente aucun/.test(t)) f.docs.push("L'intéressé ne nous présente aucun document d'identité");
+        else f.verif.push(ph(t));
+      } else { f.ceseda = true;
+        if ((m = /^Présente : (.+)/.exec(t))) f.sejour.push("L'intéressé nous présente le document suivant : " + ph(m[1]));
+        else if (/^Ne présente aucun/.test(t)) f.sejour.push("L'intéressé ne nous présente aucun document l'autorisant à circuler ou à séjourner en France");
+        else if ((m = /^Fondement du contrôle des titres : art\. L\. 812-2, (\d°)/.exec(t))) f.fondSej = m[1];
+        else f.sejour.push(ph(t)); }
+    } else if (f.type === 'ps') {
+      if (/^NATURE/.test(sec)) {
+        if ((m = /^Motif : (.+)/.exec(t))) f.infraction = ph(m[1]);
+        else if ((m = /^Constatations \/ faits : (.+)/.exec(t))) { f.faits = m[1]; last = 'faits'; }
+        else if (/^(Police technique|PTS avisée|Questionnaire|Présence d'enfants|Arme\(s\))/.test(t)) { last = null; f.extra.push(ptsPhrase(t.replace(/\.$/,''))); }
+        else if (last === 'faits') f.faits += '\n' + t; else f.reste.push(t);
+      } else if ((m = /^\d+\. ([^:]+) : (.+)/.exec(t))) { const p = lireId(m[2]); const r = {'VICTIME':'vic','MIS EN CAUSE':'mec','TÉMOIN':'tem','REQUÉRANT':'req'}[m[1].trim()] || 'aut'; last = p; if (p) f.pers.push({role:r, ...p}); else f.reste.push(t); }
+      else if ((m = /^Présente : (.+)/.exec(t))) f.docs.push(`${last && last.nom ? nomCourt(last) : "L'intéressé"} nous présente le document suivant : ${ph(m[1])}`);
+      else if (/^Ne présente aucun/.test(t)) f.docs.push(`${last && last.nom ? nomCourt(last) : "L'intéressé"} ne présente aucun document d'identité`);
+      else if (!/non renseigné/.test(t)) f.reste.push(t);
+    } else {
+      if ((m = /^(Conducteur|Passager \d+)([^:]*) : (.+)/.exec(t))) { const p = lireId(m[3].replace(/ – (indemne|blessé[^.]*|décédé)\.?$/i, '')); if (p) f.pers.push({role:'aut', ...p}); }
+      const marge = last === sec ? '' : sec.replace(/ – .*/,'') + '§'; last = sec;
+      let q = ph(t).replace('circulait','circule').replace('se déplaçait','se déplace').replace(/^Accident/, 'Constatons un accident').replace('Constatations un','un');
+      if (m && f.pers.length) { const p = f.pers[f.pers.length-1], et = / – ((?:indemne|blessé|décédé)[^.]*)/i.exec(t); q = `${m[1] === 'Conducteur' ? 'Le conducteur' : 'Le ' + m[1].toLowerCase()}${m[2]} est ${identite(p)}${et ? ' (' + et[1] + ')' : ''}`; }
+      else if (/^VÉHICULE/.test(sec) && marge) q = `Le ${sec.toLowerCase().replace(/ (\w)$/, (x,c) => ' ' + c.toUpperCase())} : ${q}`;
+      f.avp.push(marge + q);
+    }
+  }
+  if (f.type === 'ps') { const mec = f.pers.some(p => p.role === 'mec'); if (/cadavre/i.test(f.infraction)||/Disparition/i.test(f.infraction)) f.pers.forEach(p => { if (p.role === 'vic') p.role = /cadavre/i.test(f.infraction) ? 'def' : 'dis'; });
+    f.modele = /cadavre/i.test(f.infraction) ? 'cadavre' : /Disparition/i.test(f.infraction) ? 'disp' : /étalage/i.test(f.infraction) ? 'etal' : /Ivresse/i.test(f.infraction) ? 'ipm' : mec && !/Différend|Tapage/i.test(f.infraction) ? 'interp' : /effraction|Vol |Dégrad/i.test(f.infraction) ? 'constat' : 'ps'; }
+  else f.modele = f.type === 'avp' ? 'avp' : f.ceseda ? 'etr' : 'ctrl';
+  return f;
+}
+function ptsPhrase(t){
+  let m;
+  if ((m = /avisée : OUI(?: à (\d\dh\d\d))?(?: – (.+))?/.exec(t))) return `Avisons le service de police technique et scientifique${m[1] ? ' à ' + heureL(hm(m[1])) : ''}${m[2] ? ' (' + m[2] + ')' : ''}`;
+  if (/avisée : NON/.test(t)) return t.replace(/PTS avisée : NON/, "Mentionnons que le service de police technique et scientifique n'est pas avisé");
+  if (/^Questionnaire/.test(t)) return /: OUI/.test(t) ? "Présentons à la victime le questionnaire d'évaluation du danger" + (t.split('OUI')[1]||'') : "Mentionnons que le questionnaire d'évaluation du danger n'est pas présenté à la victime" + (t.split('NON')[1]||'');
+  return t;
+}
+
+/* ---------- Export ODT ---------- */
+const X = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function zip(files){
+  const E = new TextEncoder(), parts = [], cd = []; let off = 0;
+  const u = (n, b) => { const a = []; for (let i = 0; i < b; i++) a.push((n >>> (8*i)) & 255); return a; };
+  for (const [name, txt] of files) { const d = E.encode(txt), n = E.encode(name); let c = 0xFFFFFFFF; for (const x of d) c = CRC[(c ^ x) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
+    const h = [...u(20,2),...u(0x800,2),...u(0,2),...u(0,2),...u(33,2),...u(c,4),...u(d.length,4),...u(d.length,4),...u(n.length,2),...u(0,2)];
+    parts.push(new Uint8Array([...u(0x04034b50,4),...h]), n, d);
+    cd.push(new Uint8Array([...u(0x02014b50,4),...u(20,2),...h,...u(0,2),...u(0,2),...u(0,2),...u(0,4),...u(off,4)]), n); off += 30 + n.length + d.length; }
+  const cl = cd.reduce((a,x) => a + x.length, 0);
+  const all = [...parts, ...cd, new Uint8Array([...u(0x06054b50,4),...u(0,4),...u(files.length,2),...u(files.length,2),...u(cl,4),...u(off,4),...u(0,2)])];
+  const o = new Uint8Array(all.reduce((a,x) => a + x.length, 0)); let i = 0; for (const x of all) { o.set(x, i); i += x.length; } return o;
+}
+const NS = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
+/* mode : 'pv' = en-tête + marge ; 'texte' = corps seul. La marge est la 1re colonne d'un tableau : lisible par LibreOffice, Word et OnlyOffice. */
+function odt(D, R, mode){
+  const pv = mode === 'pv', C = compile(D, R), marge = pv && R.mOn, T = +R.taille;
+  const GA = pv ? 1.1 : 2, larg = 21 - 2*GA, W = marge ? +R.mL : 0, LC = larg - W, cm = n => n.toFixed(2) + 'cm';
+  const ts = (n, b) => `<style:text-properties style:font-name="F" fo:font-size="${n}pt" style:font-size-asian="${n}pt" style:font-size-complex="${n}pt" fo:font-weight="${b ? 'bold' : 'normal'}"/>`;
+  const ps = (n, p, t, tabs='', att='') => `<style:style style:name="${n}" style:family="paragraph" style:parent-style-name="Standard"${att}><style:paragraph-properties ${p}${tabs ? `>${tabs}</style:paragraph-properties>` : '/>'}${t}</style:style>`;
+  const tab = (l, mid) => `<style:tab-stops>${mid ? `<style:tab-stop style:position="${cm(l*(l > 18 ? 0.58 : 0.5))}" style:type="center"/>` : ''}<style:tab-stop style:position="${cm(l)}" style:type="right"/></style:tab-stops>`;
+  const LT = marge ? LC - 0.3 : larg, debut = pv && !marge ? ' style:master-page-name="Premiere"' : '';
+  const styles = ps('Corps', 'fo:text-align="start" fo:orphans="2" fo:widows="2"', ts(T)) + ps('CorpsG', 'fo:text-align="start"', ts(T, 1))
+    + ps('Sig', 'fo:margin-top="0.25cm" fo:margin-bottom="1.6cm"', ts(T), tab(LT)) + ps('Sig3', 'fo:margin-top="0.25cm" fo:margin-bottom="1.6cm"', ts(T), tab(LT, 1))
+    + ps('Titre', 'fo:text-align="center" fo:margin-top="0.55cm"', ts(26, 1), '', debut) + ps('Num', 'fo:text-align="center" fo:margin-bottom="1.9cm"', ts(11, 1))
+    + ps('Inc', 'fo:margin-left="0.4cm"', ts(T)) + ps('IncB', 'fo:margin-left="0.4cm" fo:margin-bottom="0.75cm"', ts(T))
+    + ps('M6', 'fo:text-align="center"', ts(6, 1)) + ps('M9', 'fo:text-align="center"', ts(9)) + ps('M10', 'fo:text-align="center"', ts(9.5, 1)) + ps('Fin', 'fo:text-align="start"', ts(2))
+    + (marge ? `<style:style style:name="Tab" style:family="table" style:master-page-name="Premiere"><style:table-properties style:width="${cm(larg)}" table:align="left" fo:margin-left="0cm" table:border-model="collapsing"/></style:style><style:style style:name="Tab.A" style:family="table-column"><style:table-column-properties style:column-width="${cm(W)}"/></style:style><style:style style:name="Tab.B" style:family="table-column"><style:table-column-properties style:column-width="${cm(LC)}"/></style:style><style:style style:name="Tab.R" style:family="table-row"><style:table-row-properties fo:keep-together="auto"/></style:style>`
+      + `<style:style style:name="CA" style:family="table-cell"><style:table-cell-properties fo:padding-left="0cm" fo:padding-right="0.1cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border-left="none" fo:border-top="none" fo:border-bottom="none" fo:border-right="${R.mTrait ? '0.75pt solid #000000' : 'none'}"/></style:style><style:style style:name="CB" style:family="table-cell"><style:table-cell-properties fo:padding-left="0.2cm" fo:padding-right="0.1cm" fo:padding-top="0cm" fo:padding-bottom="0cm" fo:border-left="${R.mTrait ? '0.75pt solid #000000' : 'none'}" fo:border-top="none" fo:border-bottom="none" fo:border-right="none"/></style:style>` : '');
+  const P = (st, t) => `<text:p text:style-name="${st}">${X(t).replace(/ {2,}/g, m => ` <text:s text:c="${m.length-1}"/>`)}</text:p>`;
+  let mg = '', tete = '';
+  if (pv) {
+    const I = incipit(D, R), inst = R.inst.split('\n').map(x => P('M6', x)).join(''), serv = R.service.split('\n').map(x => P('M9', x)).join('');
+    if (marge) {
+      mg = inst + P('M6', '---------') + P('M6', '') + serv + P('M9', '') + P('M9', '');
+      if (R.mPv) mg += P('M10', `P. V. : n° ${D.meta.num||'…'}`) + P('M10', '---------------');
+      if (R.mAff) mg += P('M10', 'AFFAIRE :') + P('M10', affaire(D)||'…') + (D.meta.infraction ? P('M10', '') + P('M10', UP(D.meta.infraction)) : '') + P('M10', '');
+      if (R.mObj) mg += P('M10', 'OBJET :') + P('M10', UP(D.meta.objet)||'…');
+      if (R.mLibre) mg += P('M10', '') + R.mLibre.split('\n').map(x => P('M9', x)).join('');
+    }
+    tete = P('Titre', R.titre) + P('Num', `PV n° ${numero(D, R)}`) + (marge ? '' : inst + serv + P('IncB', '')) + P('Inc', I.an) + P('IncB', I.jour) + P('Inc', I.nous) + P('Inc', I.grade) + P('IncB', I.fct) + P('IncB', I.qual);
+  }
+  const rang = [{a:mg, b:tete}];
+  C.forEach(c => { if (marge && R.mMent && c.m) rang.push({a:P('M10', c.m), b:''});
+    rang[rang.length-1].b += c.sig ? `<text:p text:style-name="${c.sig.length > 2 ? 'Sig3' : 'Sig'}">${c.sig.map(X).join('<text:tab/>')}</text:p>` : P(c.b ? 'CorpsG' : 'Corps', c.t); });
+  const cel = (st, x) => `<table:table-cell table:style-name="${st}" office:value-type="string">${x || P('Fin', '')}</table:table-cell>`;
+  const body = marge ? `<table:table table:name="PV" table:style-name="Tab"><table:table-column table:style-name="Tab.A"/><table:table-column table:style-name="Tab.B"/>${rang.map(r => `<table:table-row table:style-name="Tab.R">${cel('CA', r.a)}${cel('CB', r.b)}</table:table-row>`).join('')}</table:table>${P('Fin', '')}` : rang.map(r => r.b).join('');
+  const font = `<office:font-face-decls><style:font-face style:name="F" svg:font-family="'${X(R.police)}'" style:font-family-generic="swiss" style:font-pitch="variable"/></office:font-face-decls>`;
+  const lay = (n, m, h) => `<style:page-layout style:name="${n}"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="1cm" fo:margin-bottom="${m}cm" fo:margin-left="${GA}cm" fo:margin-right="${GA}cm"/>${h ? '<style:header-style><style:header-footer-properties fo:min-height="0.6cm" fo:margin-bottom="0.4cm"/></style:header-style>' : '<style:header-style/>'}<style:footer-style/></style:page-layout>`;
+  const suite = `<text:p text:style-name="HS">Suite PV n° ${X(D.meta.num||'…')} du ${dateF(D.meta.date)}<text:tab/>${X(UP(D.meta.objet))}<text:tab/>Page <text:page-number text:select-page="current">2</text:page-number> / <text:page-count>2</text:page-count></text:p>`;
+  const stylesX = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-styles ${NS}>${font}<office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="F" fo:font-size="${T}pt" fo:language="fr" fo:country="FR"/></style:default-style><style:style style:name="Standard" style:family="paragraph" style:class="text"/></office:styles><office:automatic-styles>`
+    + `<style:style style:name="HS" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:padding="0.05cm" fo:border-left="none" fo:border-right="none" fo:border-top="none" fo:border-bottom="0.5pt solid #000000">${tab(larg, 1)}</style:paragraph-properties>${ts(9)}</style:style>`
+    + (pv ? lay('L1', 1.4) + lay('L2', 1.4, 1) : lay('L1', 2)) + `</office:automatic-styles><office:master-styles>`
+    + (pv ? `<style:master-page style:name="Standard" style:page-layout-name="L2"><style:header>${suite}</style:header></style:master-page><style:master-page style:name="Premiere" style:page-layout-name="L1" style:next-style-name="Standard"/>` : `<style:master-page style:name="Standard" style:page-layout-name="L1"/>`)
+    + `</office:master-styles></office:document-styles>`;
+  const mt = 'application/vnd.oasis.opendocument.text';
+  return zip([['mimetype', mt],
+    ['content.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-content ${NS}><office:scripts/>${font}<office:automatic-styles>${styles}</office:automatic-styles><office:body><office:text>${body}</office:text></office:body></office:document-content>`],
+    ['styles.xml', stylesX],
+    ['meta.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta ${NS}><office:meta><meta:generator>RedacPV/1.0</meta:generator><dc:title>${X(R.titre)} ${X(D.meta.num)}</dc:title></office:meta></office:document-meta>`],
+    ['META-INF/manifest.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="${mt}"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>`]]);
+}
+const nomFichier = (D, mode) => `${mode === 'pv' ? 'PV' : 'Texte'}_${(D.meta.num||'sans-numero').replace(/[^\w-]+/g,'-')}_${D.mod}_${D.meta.date}.odt`;
+const texteBrut = (D, R) => compile(D, R).map(c => c.sig ? `\n${c.sig.join('\t\t\t')}\n\n` : c.t).join('\n');
+return {lettres, heureL, jourL, dateF, anL, identite, nomCourt, ROLES, reglages, reglagesDemo, AUTO, segs, V, M, F, bloc, pers, dossier, affaire, paras, compile, manques, defOpt, incipit, numero, lireInterPS, odt, nomFichier, texteBrut, auj, mnt, UP, SIG};
+})();
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), root = document.documentElement;
+const H = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {V, M, F, AUTO, ROLES} = PV;
+const DEMO = false, NATIF = window.NATIF || null;
+const KEY = DEMO ? 'redacpv.maquette.v2' : 'redacpv.v1';
+const api = (p, o={}) => fetch('/api/' + p, {method:o.corps ? 'POST' : 'GET', headers:{'X-Cle':NATIF.cle, ...(o.nom ? {'X-Nom':encodeURIComponent(o.nom)} : {}), ...(o.dos ? {'X-Dossier':encodeURIComponent(o.dos)} : {})}, body:o.corps}).then(async x => { if (!x.ok) throw Error(await x.text()); return x; });
+let R = DEMO ? PV.reglagesDemo() : PV.reglages(), L = [], cur = null, vue = 'pv', sous = 'texte', act = null, mode = null, hist = [];
+const EX = {};
+const D = () => L.find(d => d.id === cur);
+const etat = () => ({R, L, cur, vue, sous});
+function charge(s){ if (!s || !s.R) return false; R = {...PV.reglages(), ...s.R, red:{...PV.reglages().red, ...s.R.red}}; L = s.L||[]; cur = s.cur; vue = s.vue||'pv'; sous = s.sous||'texte'; if (!D()) cur = L[0]?.id||null; return true; }
+function garde(){ if (D()) D().maj = Date.now(); const j = JSON.stringify(etat()); if (NATIF) { clearTimeout(tg); tg = setTimeout(() => api('etat', {corps:j}).catch(() => toast("Enregistrement impossible : l'application est-elle encore ouverte ?")), 300); return; } try { localStorage.setItem(KEY, j); } catch(e) { toast('Mémoire du navigateur indisponible : exportez votre PV avant de fermer'); } }
+let tg;
+function note(){ const d = D(); if (d) { hist.push(JSON.stringify(d)); if (hist.length > 40) hist.shift(); } }
+function annule(){ const h = hist.pop(); if (!h) return toast('Rien à annuler'); const d = JSON.parse(h), i = L.findIndex(x => x.id === d.id); if (i >= 0) L[i] = d; act = null; garde(); rendu(); }
+let tt; function toast(m){ document.querySelectorAll('.toast').forEach(e => e.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role','status'); e.textContent = m; document.body.append(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), 3200); }
+const get = (o, p) => p.split('.').reduce((a,k) => a?.[k], o);
+const set = (o, p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((a,x) => a[x], o)[l] = v; };
+const titre = d => PV.affaire(d) || M[d.mod].n;
+
+const IC = {pv:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>', ed:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>', ap:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', rg:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- Lignes de formulaire ---------- */
+const ch = (o, p, l, x={}) => { const v = get(o === 'R' ? R : D(), p); const a = `data-in="${o}:${p}" id="${o}-${p.replace(/\W/g,'-')}"`;
+  if (x.sel) return `<label class="lg"><span>${l}</span><select ${a}>${x.sel.map(([k,t]) => `<option value="${H(k)}"${String(v) === String(k) ? ' selected' : ''}>${H(t)}</option>`).join('')}</select></label>`;
+  if (x.sw) return `<label class="lg" style="justify-content:space-between"><span style="flex:1">${l}</span><input type="checkbox" class="sw" ${a}${v ? ' checked' : ''}></label>`;
+  if (x.rg) return `<label class="lg"><span>${l} <b id="rv-${p}">${v}</b> ${x.u}</span><input type="range" ${a} min="${x.rg[0]}" max="${x.rg[1]}" step="${x.rg[2]}" value="${v}"></label>`;
+  if (x.ta) return `<label class="lg h"><span>${l}</span><textarea ${a} rows="${x.ta}" placeholder="${H(x.ph||'')}">${H(v)}</textarea></label>`;
+  return `<label class="lg${x.h ? ' h' : ''}"><span>${l}</span><input ${a} type="${x.t||'text'}" value="${H(v)}" placeholder="${H(x.ph||'')}" autocomplete="off"></label>`; };
+
+/* ---------- Vues ---------- */
+const modeleLg = (k, a='nouveau') => `<button class="lg" data-a="${a}" data-v="${k}"><span class="ic">${M[k].ic}</span><span>${M[k].n}<small>${M[k].d}</small></span><span class="fl">›</span></button>`;
+function vAccueil(){
+  const G = [...new Set(Object.values(M).map(m => m.g))];
+  return `<div class="in"><h1>Procès-verbaux</h1><div class="gr"><div class="carte"><button class="lg" data-a="import"><span class="ic">⇩</span><span><b>Importer une fiche InterPS</b><small>Le PV est pré-rédigé avec les faits, les identités, l'OPJ et les horaires</small></span></button></div>
+  <div class="carte"><button class="lg" data-a="nouveau" data-v="vierge"><span class="ic">＋</span><span><b>Rédiger à partir de zéro</b><small>PV vierge, formules à portée de main</small></span></button></div></div>
+  ${!R.red.nom && !R.red.rio ? `<div class="pg"><span><b>Première utilisation</b>Renseignez le rédacteur, l'en-tête et l'autorité : ils serviront à tous vos PV</span><button class="btn p" data-a="vue" data-v="rg">Réglages</button></div>` : ''}
+  ${L.length ? `<h2>En cours</h2><div class="carte">${L.map(d => { const n = PV.manques(d, R).length; return `<button class="lg" data-a="ouvrir" data-v="${d.id}"><span class="ic">${M[d.mod].ic}</span><span>${H(titre(d))}<small>${H(M[d.mod].n)}, ${PV.dateF(d.meta.date)}${d.src ? ', depuis InterPS' : ''}</small></span>${n ? `<span class="past">${n}</span>` : '<span style="color:var(--vert)">✓</span>'}</button>`; }).join('')}</div>` : ''}
+  ${G.map(g => `<h2>${g}</h2><div class="carte">${Object.keys(M).filter(k => M[k].g === g && k !== 'vierge').map(k => modeleLg(k)).join('')}</div>`).join('').replace('<h2>Autre</h2><div class="carte"></div>','')}</div>`;
+}
+const sgH = sg => sg.map(s => s.k ? `<button class="pill" data-a="remplir" data-k="${s.k}" data-r="${H(s.raw||s.key)}">${H(s.l)}</button>` : s.fill ? `<button class="pill v" data-a="remplir" data-k="lib" data-r="${H(s.fill)}">${H(s.s)}</button>` : H(s.s)).join('');
+function vBloc(b, i){
+  const d = D(); let h = '';
+  if (b.k === 's') h = `<p style="display:flex;justify-content:space-between;color:var(--sec)"><span>${PV.SIG[b.s](R, d).join('</span><span>')}</span></p>`;
+  if (b.k === 'v') { const v = V[b.v]; h = `<span class="vt${b.i != null ? ' ok' : ''}">${v.t}${b.i == null ? ' : à choisir' : ''}</span>` + (v.liste ? `<div class="var"><button data-a="choixVar" data-b="${b.id}" class="${b.i != null ? 'on' : ''}">${b.i == null ? 'Choisir' : v.o[b.i][0]} ▾</button></div>${b.i != null ? `<p class="aide">${H(v.o[b.i][2])}</p>` : ''}` : `<div class="var">${v.o.map((o,j) => `<button data-a="variante" data-b="${b.id}" data-v="${j}" class="${b.i === j ? 'on' : ''}" aria-pressed="${b.i === j}">${o[0]}</button>`).join('')}</div>`); }
+  if (b.k === 'q') { if (mode === 'edit' && act === b.id) return `<div class="bl act" id="${b.id}"><span class="vt ok">Question</span><textarea id="edQ" rows="2">${H(b.q)}</textarea><span class="vt ok">Réponse</span><textarea id="edRp" rows="4">${H(b.r)}</textarea><div class="out"><button data-a="okQ" data-b="${b.id}"><b>Valider</b></button><button data-a="okQ" data-v="1" data-b="${b.id}">Valider et question suivante</button></div></div>`;
+    h = b.q || b.r ? '' : `<span class="vt">Question et réponse : à saisir</span>`; }
+  if (b.k === 'f') { const l = d.pers.filter(p => p.role === 'mec' && p.nom); h = `<span class="vt${l.length && l.every(p => b.r[p.id]) ? ' ok' : ''}">Fichier des personnes recherchées</span>` + (l.length ? l.map(p => `<p>${H(PV.nomCourt(p))}</p><div class="var">${[['n','Aucune recherche'],['p','Fiche active'],['x','Ne pas mentionner']].map(([k,t]) => `<button data-a="fpr" data-b="${b.id}" data-p="${p.id}" data-v="${k}" class="${b.r[p.id] === k ? 'on' : ''}">${t}</button>`).join('')}</div>`).join('') : `<div class="var"><button data-a="persAdd" data-v="mec">Ajouter le mis en cause</button></div>`); }
+  if (mode === 'edit' && act === b.id && b.k === 't') return `<div class="bl act" id="${b.id}"><textarea id="edTxt" aria-label="Texte du paragraphe">${H(b.x)}</textarea><p style="font-size:13px;color:var(--sec)">Entre crochets : un champ à compléter. Entre accolades : une donnée du dossier.</p>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0">Mention en marge <input id="edM" value="${H(b.m)}" style="flex:1;border:1px solid var(--sep);border-radius:8px;padding:7px;background:var(--card)"></label><div class="out"><button data-a="okEdit" data-b="${b.id}"><b>Valider</b></button><button data-a="gras" data-b="${b.id}">${b.b ? 'Retirer le gras' : 'Gras'}</button></div></div>`;
+  if (b.k !== 's') h += PV.paras(b, R, d).filter(p => !p.choix).map(p => p.sig ? `<p style="text-align:right;color:var(--sec)">${PV.SIG[p.sig](R, d).slice(-1)}</p>` : `${p.m ? `<span class="mk">${H(p.m)}</span>` : ''}<p class="${p.b ? 'g' : ''}">${p.lit ? H(p.x) : sgH(PV.segs(p.x, R, d))}</p>`).join('');
+  if (b.rep) h = `<span class="vt">Repris de la fiche, à replacer</span>` + h;
+  if (!h) h = '<p style="color:var(--sec)">Rien n\'est inscrit au PV</p>';
+  const o = act === b.id ? `<div class="out">${b.k === 't' || b.k === 'q' ? `<button data-a="edit" data-b="${b.id}">Modifier</button>` : b.k === 'v' && b.i != null ? `<button data-a="libre" data-b="${b.id}">Modifier</button>` : ''}<button data-a="haut" data-b="${b.id}" aria-label="Monter">↑</button><button data-a="bas" data-b="${b.id}" aria-label="Descendre">↓</button><button data-a="formules" data-b="${b.id}">＋ Formule</button><button class="x" data-a="suppr" data-b="${b.id}">Supprimer</button></div>` : '';
+  return `<div class="bl${act === b.id ? ' act' : ''}${b.rep ? ' rep' : ''}" id="${b.id}" data-a="act" data-b="${b.id}">${h}${o}</div>`;
+}
+function vEditeur(){
+  const d = D(); if (!d) return `<div class="in"><h1>Aucun PV ouvert</h1><button class="btn p l" data-a="vue" data-v="pv">Choisir un modèle</button></div>`;
+  let h = '';
+  if (sous === 'texte') { const n = PV.manques(d, R);
+    h = `<div class="pg${n.length ? '' : ' ok'}">${n.length ? `<span><b>${n.length} point${n.length > 1 ? 's' : ''} à compléter</b>${H(n[0].l)}</span><button class="btn p" data-a="suivant">Suivant</button>` : `<span><b>PV complet</b>Relisez l'aperçu avant l'export</span><button class="btn p" data-a="export">Exporter</button>`}</div>
+    <div class="carte">${d.blocks.map(vBloc).join('')}</div><div class="rg" style="margin-top:12px"><button class="btn" data-a="formules">＋ Formule</button><button class="btn" data-a="para">＋ Paragraphe</button>${d.mod === 'audition' ? '<button class="btn" data-a="question">＋ Question</button>' : ''}</div>`;
+  } else if (sous === 'dossier') h = `<h2>Procès-verbal</h2><div class="carte">${ch('D','meta.num','N° de PV',{ph:'2026/000000'})}${ch('D','meta.date','Date',{t:'date'})}${ch('D','meta.heure','Heure',{t:'time'})}${ch('D','meta.lieu','Lieu',{h:1,ph:'au 12 rue de…, VILLE'})}</div>
+    <h2>Mentions de la marge</h2><div class="carte">${ch('D','meta.affaire','Affaire',{h:1,ph:PV.affaire(d)||'C/X'})}${ch('D','meta.infraction','Infraction',{h:1,ph:'Vol simple, violences volontaires…'})}${ch('D','meta.objet','Objet',{h:1})}</div>
+    <h2>Équipage</h2><div class="carte">${ch('D','meta.indicatif','Indicatif')}${d.eq.map((a,i) => ch('D',`eq.${i}.g`,'Grade') + ch('D',`eq.${i}.n`,'Nom') + ch('D',`eq.${i}.r`,'N° RIO') + `<button class="lg" data-a="eqX" data-v="${i}" style="color:var(--rouge)">Retirer ${H(a.n||'cet assistant')}</button>`).join('')}<button class="lg lien" data-a="eqAdd">Ajouter un assistant</button></div>
+    <h2>OPJ</h2><div class="carte">${ch('D','meta.opj','OPJ avisé',{h:1,ph:'Capitaine de Police NOM'})}</div>
+    <h2>Fichier</h2><div class="carte"><button class="lg" data-a="jeter" style="color:var(--rouge)">Supprimer ce PV</button></div>`;
+  else h = `${d.pers.map((p,i) => `<h2>${ROLES[p.role]}</h2><div class="carte">${ch('D',`pers.${i}.role`,'Qualité',{sel:Object.entries(ROLES)})}${ch('D',`pers.${i}.sexe`,'Civilité',{sel:[['M','Monsieur'],['F','Madame']]})}${ch('D',`pers.${i}.nom`,'Nom')}${ch('D',`pers.${i}.pre`,'Prénom')}${ch('D',`pers.${i}.xd`,'« X se disant »',{sw:1})}${ch('D',`pers.${i}.ddn`,'Naissance',{t:'date'})}${ch('D',`pers.${i}.ln`,'Lieu de naissance')}${ch('D',`pers.${i}.nat`,'Nationalité')}${ch('D',`pers.${i}.prof`,'Profession')}${ch('D',`pers.${i}.adr`,'Domicile',{h:1})}${ch('D',`pers.${i}.tel`,'Téléphone',{t:'tel'})}<button class="lg" data-a="persX" data-v="${i}" style="color:var(--rouge)">Retirer cette personne</button></div>`).join('')}
+    <h2>Ajouter</h2><div class="carte">${Object.entries(ROLES).map(([k,l]) => `<button class="lg lien" data-a="persAdd" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return `<div class="in"><div class="seg" role="group" aria-label="Parties du PV">${[['texte','Texte'],['dossier','Dossier'],['pers',`Personnes${d.pers.length ? ` (${d.pers.length})` : ''}`]].map(([k,l]) => `<button data-a="sous" data-v="${k}" class="${sous === k ? 'on' : ''}">${l}</button>`).join('')}</div>${h}</div>`;
+}
+function vReglages(){
+  return `<div class="in"><h1>Réglages</h1>
+  <h2>Rédacteur</h2><div class="carte">${ch('R','red.nom','Nom Prénom')}${ch('R','red.rio','N° RIO')}${ch('R','red.grade','Grade')}${ch('R','red.qual','Qualité',{sel:[['APJ','APJ'],['OPJ','OPJ']]})}${ch('R','red.service','En fonction',{h:1})}${ch('R','red.res','Résidence')}${ch('R','rio','Signer et citer les agents par RIO',{sw:1})}</div>
+  <h2>Autorité et station</h2><div class="carte">${ch('R','autorite','Agissant conformément aux instructions de',{ta:3})}${ch('R','station','Requis par',{h:1})}${ch('R','indicatif','Indicatif habituel')}</div>
+  <h2>Équipage habituel</h2><div class="carte">${R.equipe.map((a,i) => ch('R',`equipe.${i}.g`,'Grade') + ch('R',`equipe.${i}.n`,'Nom') + ch('R',`equipe.${i}.r`,'N° RIO') + `<button class="lg" data-a="reqX" data-v="${i}" style="color:var(--rouge)">Retirer ${H(a.n||'cet assistant')}</button>`).join('')}<button class="lg lien" data-a="reqAdd">Ajouter un assistant</button></div>
+  <h2>En-tête</h2><div class="carte">${ch('R','titre','Titre')}${ch('R','inst','Lignes institutionnelles',{ta:4})}${ch('R','service','Service et coordonnées',{ta:6})}${ch('R','code','Code devant le n° de PV')}</div>
+  <h2>Marge</h2><div class="carte">${ch('R','mOn','Afficher la marge',{sw:1})}${R.mOn ? ch('R','mL','Largeur',{rg:[3.5,7,.1],u:'cm'}) + ch('R','mTrait','Trait vertical',{sw:1}) + ch('R','mPv','N° de PV',{sw:1}) + ch('R','mAff','Affaire et infraction',{sw:1}) + ch('R','mObj','Objet',{sw:1}) + ch('R','mMent','Mentions (INTERPELLATION, AVIS O.P.J…)',{sw:1}) + ch('R','mLibre','Texte libre en marge',{ta:2,ph:'Pièces jointes, transmis à…'}) : ''}</div>
+  <h2>Texte</h2><div class="carte">${ch('R','police','Police',{sel:['Arial','Times New Roman','Liberation Sans','Calibri','Courier New'].map(x => [x,x])})}${ch('R','taille','Taille',{sel:[9,10,11,12].map(x => [x, x + ' pt'])})}${ch('R','tirets','Tirets',{sel:[['espace','--- texte ---'],['colle','---texte---'],['sans','Sans tirets']]})}</div>
+  ${DEMO ? `<div style="margin-top:22px"><button class="btn l" data-a="raz" style="color:var(--rouge)">Rétablir la maquette d'origine</button></div>` : `${NATIF ? `<h2>Fichiers</h2><div class="carte">${ch('R','dossierExport',"Dossier d'export",{h:1,ph:NATIF.dossier})}<button class="lg lien" data-a="dossierPV">Ouvrir le dossier</button></div>` : ''}<h2>Mes réglages sur un autre appareil</h2><div class="carte"><button class="lg lien" data-a="sauveR">Exporter mes réglages</button><button class="lg lien" data-a="import">Importer des réglages</button></div>`}</div>`;
+}
+function vNav(){ return `<button class="btn p l" data-a="vue" data-v="pv">Nouveau PV</button><button class="btn l" data-a="import" style="margin-top:8px">Importer InterPS</button><h2>En cours</h2>${L.map(d => `<button class="nav${vue === 'ed' && d.id === cur ? ' on' : ''}" data-a="ouvrir" data-v="${d.id}">${M[d.mod].ic}<span>${H(titre(d))}</span></button>`).join('')}<h2>Application</h2><button class="nav${vue === 'rg' ? ' on' : ''}" data-a="vue" data-v="rg">${svg('rg')}<span>Réglages</span></button>`; }
+
+/* ---------- Aperçu paginé ---------- */
+function apercu(){
+  const z = $('#vApercu'), d = D(); if (!d) { z.innerHTML = ''; return; }
+  const m = R.mOn, W = m ? R.mL * 28.35 : 0, x0 = 31, bx = x0 + W + (m ? 8.5 : 0), I = PV.incipit(d, R), T = +R.taille;
+  const mk = t => H(t).replace(/\[[^\]]*\]/g, s => `<mark>${s}</mark>`).replace(/([.,]|\S)\u00a0---$/, '<span style="white-space:nowrap">$1\u00a0---</span>');
+  z.innerHTML = '<div class="feuilles"></div>'; const zone = z.firstChild; const fam = `font-family:'${R.police}',Arial,sans-serif;font-size:${T}px`;
+  const pages = [];
+  const page = () => { const n = pages.length, f = document.createElement('div'); f.className = 'f'; f.style.cssText = fam;
+    f.innerHTML = (n ? `<div class="hs"><span>Suite PV n° ${H(d.meta.num||'…')} du ${PV.dateF(d.meta.date)}</span><span>${H(PV.UP(d.meta.objet))}</span><span class="np"></span></div>` : '') + (m && R.mTrait ? `<div class="tr" style="left:${x0+W}px;top:${n ? 46 : 28}px"></div>` : '') + `<div class="cp" style="left:${bx}px;top:${n ? 54 : 20}px"></div>`;
+    zone.append(f); pages.push(f); return f.querySelector('.cp'); };
+  let c = page();
+  if (m) { const l = (t, s) => `<p style="${s}">${H(t) || '&nbsp;'}</p>`, b = 'font-size:9.5px;font-weight:700';
+    pages[0].insertAdjacentHTML('beforeend', `<div class="mg" style="left:${x0-3}px;width:${W-3}px">${R.inst.split('\n').map(t => l(t,'font-size:6px;font-weight:700')).join('')}${l('---------','font-size:6px')}${l('','font-size:6px')}${R.service.split('\n').map(t => l(t,'font-size:9px')).join('')}${l('','font-size:20px')}${R.mPv ? l(`P. V. : n° ${d.meta.num||'…'}`, b) + l('---------------', b) : ''}${R.mAff ? l('AFFAIRE :', b) + l(PV.affaire(d)||'…', b) + (d.meta.infraction ? l('',b) + l(PV.UP(d.meta.infraction), b) : '') + l('',b) : ''}${R.mObj ? l('OBJET :', b) + l(PV.UP(d.meta.objet)||'…', b) : ''}${R.mLibre ? l('',b) + R.mLibre.split('\n').map(t => l(t,'font-size:9px')).join('') : ''}</div>`); }
+  c.innerHTML = `<p class="ti">${H(R.titre)}</p><p class="nu">PV n° ${H(PV.numero(d,R))}</p>${m ? '' : `<div style="text-align:center;font-size:9px;margin-bottom:16px">${(R.inst+'\n'+R.service).split('\n').map(t => `<p>${H(t)}</p>`).join('')}</div>`}<div style="padding-left:12px"><p>${H(I.an)}</p><p style="margin-bottom:21px">${H(I.jour)}</p><p>${H(I.nous)}</p><p>${H(I.grade)}</p><p style="margin-bottom:21px">${H(I.fct)}</p><p style="margin-bottom:21px">${H(I.qual)}</p></div>`;
+  PV.compile(d, R).forEach(p => { const e = document.createElement(p.sig ? 'div' : 'p');
+    if (p.sig) { e.className = 'sg'; e.innerHTML = p.sig.map(s => `<span>${H(s)}</span>`).join(''); } else { e.innerHTML = (m && R.mMent && p.m ? `<span class="mm" style="left:${-W-11}px;width:${W-3}px">${H(p.m)}</span>` : '') + mk(p.t); if (p.b) e.style.fontWeight = 700; }
+    c.append(e); if (c.offsetTop + c.offsetHeight > 802 && c.childElementCount > 1) { c = page(); c.append(e); } });
+  zone.querySelectorAll('.np').forEach((e,i) => e.textContent = `Page ${i+2} / ${pages.length}`);
+  echelle();
+}
+function echelle(){ const z = $('#vApercu'), w = z.clientWidth - 24; if (w > 0) z.querySelectorAll('.f').forEach(f => f.style.zoom = Math.min(1.1, w/595)); }
+
+/* ---------- Rendu ---------- */
+function barre(){ const d = D(), e = vue !== 'pv' && vue !== 'rg' && d;
+  $('#barre').innerHTML = `<b>${e ? H(titre(d)) : vue === 'rg' ? 'Réglages' : 'Rédac PV'}</b>${e ? '<button class="lien" data-a="annule" aria-label="Annuler la dernière action">Annuler</button><button class="btn p s" data-a="export">Exporter</button>' : ''}`; 
+  const n = d ? PV.manques(d, R).length : 0;
+  $('#tabs').innerHTML = [['pv','PV'],['ed','Rédiger'],['ap','Aperçu'],['rg','Réglages']].map(([k,l]) => `<button data-a="vue" data-v="${k}" class="${vue === k ? 'on' : ''}">${svg(k)}${l}${k === 'ed' && n ? `<span class="past">${n}</span>` : ''}</button>`).join(''); }
+function rendu(haut){
+  const pc = root.classList.contains('pc'); if (pc && vue === 'ap') vue = 'ed';
+  const y = $('#vMain').scrollTop, vy = $('.vues').scrollTop, wy = scrollY;
+  root.classList.toggle('seul', vue === 'pv');
+  $('#vMain').innerHTML = vue === 'rg' ? vReglages() : vue === 'ed' ? vEditeur() : vAccueil();
+  $('#vMain').classList.toggle('on', vue !== 'ap'); $('#vApercu').classList.toggle('on', vue === 'ap');
+  $('#vNav').innerHTML = vNav(); barre(); if (pc || vue === 'ap') apercu();
+  if (haut) { $('#vMain').scrollTop = 0; $('.vues').scrollTop = 0; scrollTo(0,0); } else { $('#vMain').scrollTop = y; $('.vues').scrollTop = vy; scrollTo(0, wy); }
+}
+let ta; const leger = () => { clearTimeout(ta); ta = setTimeout(() => { barre(); if (root.classList.contains('pc')) { $('#vNav').innerHTML = vNav(); apercu(); } }, 250); };
+
+/* ---------- Feuilles ---------- */
+function ferme(){ $('.voile')?.remove(); }
+function feuille(t, h){ ferme(); const e = document.createElement('div'); e.className = 'voile'; e.innerHTML = `<div class="ft" role="dialog" aria-modal="true" aria-label="${H(t)}"><header><b>${H(t)}</b><button class="lien" data-a="ferme">Fermer</button></header>${h}</div>`; document.body.append(e); e.addEventListener('pointerdown', ev => { if (ev.target === e) ferme(); }); return e; }
+function remplir(k, r, suite){
+  const d = D();
+  if (k === 'auto') { const a = AUTO[r], go = a.go||'reg';
+    if (go.startsWith('R.')) { const e = feuille(a.l, `<textarea class="gd" id="val" rows="3">${H(get(R, go.slice(2)))}</textarea><p>Enregistré dans vos réglages, pour tous vos PV.</p><div class="rg"><button class="btn p" id="ok">Valider</button></div>`); return ok(e, v => set(R, go.slice(2), v.trim()), suite); }
+    if (go.startsWith('pers:')) return fPers(go.slice(5), suite);
+    const e = feuille(a.l, `<input class="gd" id="val" value="${H(get(d, go))}" placeholder="${go === 'meta.lieu' ? 'au 12 rue de…, VILLE' : ''}"><div class="rg"><button class="btn p" id="ok">Valider${suite ? ' et continuer' : ''}</button></div>`);
+    return ok(e, v => set(d, go, v), suite); }
+  const m = r.match(/^([^@:|]+)(?:@([hdtm]))?(?::(.+\|.+))?$/), l = m ? m[1] : r, t = m?.[2], o = m?.[3]?.split('|'), v = d.fill[r]||'';
+  if (t === 'm') { const e = feuille(l[0].toUpperCase() + l.slice(1), `<p>Un ou plusieurs choix.</p><div class="carte">${o.map((x,i) => `<label class="lg" style="justify-content:space-between"><span style="flex:1">${H(x)}</span><input type="checkbox" class="sw" id="mu${i}" value="${H(x)}"${v.includes(x) ? ' checked' : ''}></label>`).join('')}</div><button class="btn p l" id="okm" style="margin-top:12px">Valider${suite ? ' et continuer' : ''}</button>`);
+    e.querySelector('#okm').onclick = () => { const x = [...e.querySelectorAll('input:checked')].map(i => i.value).join(' ; '); note(); if (x) d.fill[r] = x; else delete d.fill[r]; garde(); ferme(); rendu(); if (suite && x) suivant(); }; return; }
+  const e = feuille(l[0].toUpperCase() + l.slice(1), o ? `<div class="carte">${o.map(x => `<button class="lg" data-ch="${H(x)}"><span>${H(x)}</span>${v === x ? '✓' : ''}</button>`).join('')}</div><h2>Ou autre formulation</h2><input class="gd" id="val" value="${H(o.includes(v) ? '' : v)}"><div class="rg"><button class="btn p" id="ok">Valider</button></div>`
+    : t === 'h' ? `<input class="gd" type="time" id="val"><p>${v ? `Actuellement : ${H(v)}. ` : ''}L'heure est écrite en toutes lettres dans le PV.</p><div class="rg"><button class="btn" id="mnt">Maintenant</button><button class="btn p" id="ok">Valider${suite ? ' et continuer' : ''}</button></div>`
+    : `${t === 't' ? `<textarea class="gd" id="val" rows="5">${H(v)}</textarea>` : `<input class="gd" id="val" type="${t === 'd' ? 'date' : 'text'}" value="${H(t === 'd' ? v.split('/').reverse().join('-') : v)}">`}<div class="rg"><button class="btn p" id="ok">Valider${suite ? ' et continuer' : ''}</button></div>`);
+  if (t === 'h') e.querySelector('#mnt').onclick = () => { e.querySelector('#val').value = PV.mnt(); };
+  ok(e, x => { x = t === 'h' ? PV.heureL(x) : t === 'd' ? PV.dateF(x) : x.trim().replace(/\s*\n\s*/g, ' ; '); if (x) d.fill[r] = x; else if (t !== 'h') delete d.fill[r]; }, suite);
+}
+function ok(e, f, suite){ const i = e.querySelector('#val'); if (matchMedia('(hover:hover)').matches) i.focus();
+  const go = v => { const vide = !String(v).trim(); note(); f(v); garde(); ferme(); rendu(); if (suite && !vide) suivant(); };
+  e.querySelector('#ok').onclick = () => go(i.value); i.onkeydown = ev => { if (ev.key === 'Enter' && i.tagName === 'INPUT') go(i.value); };
+  e.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => go(b.dataset.ch)); }
+function fPers(role, suite){
+  const l = [['nom','Nom'],['pre','Prénom'],['ddn','Naissance','date'],['ln','Lieu de naissance'],['nat','Nationalité'],['prof','Profession'],['adr','Domicile'],['tel','Téléphone','tel']];
+  const e = feuille(ROLES[role], `<div class="carte"><label class="lg"><span>Civilité</span><select id="np-sexe"><option value="M">Monsieur</option><option value="F">Madame</option></select></label>${l.map(([k,t,y]) => `<label class="lg"><span>${t}</span><input id="np-${k}" type="${y||'text'}" value="${k === 'nat' ? 'Française' : ''}" autocomplete="off"></label>`).join('')}<label class="lg"><span style="flex:1">« X se disant »</span><input type="checkbox" class="sw" id="np-xd"></label></div><div class="rg" style="margin-top:12px"><button class="btn p" id="ok">Ajouter</button></div>`);
+  e.querySelector('#ok').onclick = () => { const o = {sexe:e.querySelector('#np-sexe').value, xd:e.querySelector('#np-xd').checked}; l.forEach(([k]) => o[k] = e.querySelector('#np-'+k).value.trim()); if (!o.nom) return toast('Le nom est nécessaire'); note(); D().pers.push(PV.pers(role, o)); garde(); ferme(); rendu(); if (suite) suivant(); };
+}
+function suivant(){ const n = PV.manques(D(), R)[0]; if (!n) { act = null; return rendu(1); }
+  act = n.b; rendu(); const e = document.getElementById(n.b); e?.scrollIntoView({block:'center'});
+  if (n.k === 'lib' || n.k === 'auto') remplir(n.k, n.raw||n.key, true);
+  else if (n.k === 'qr') { mode = 'edit'; rendu(); $('#edQ').focus(); document.getElementById(act).scrollIntoView({block:'center'}); }
+  else if (n.k === 'var' && V[D().blocks.find(x => x.id === n.b).v].liste) choixVar(D().blocks.find(x => x.id === n.b), true);
+  else if (n.k === 'fpr' && !D().pers.some(p => p.role === 'mec' && p.nom)) fPers('mec', true);
+  else { const b = D().blocks.find(x => x.id === n.b); const f = feuille(n.l, `<div class="carte">${n.k === 'var' ? V[b.v].o.map((o,j) => `<button class="lg" data-j="${j}"><span>${o[0]}<small>${H(o[1].map(x => PV.segs(x, R, D()).map(s => s.k ? '…' : s.s).join('')).join(' / ') || "Rien n'est inscrit au PV")}</small></span></button>`).join('') : [['n','Aucune recherche'],['p','Fiche active'],['x','Ne pas mentionner']].map(([k,t]) => `<button class="lg" data-j="${k}"><span>${t}</span></button>`).join('')}</div>`);
+    f.querySelectorAll('[data-j]').forEach(q => q.onclick = () => { note(); if (n.k === 'var') b.i = +q.dataset.j; else { const p = D().pers.find(p => p.role === 'mec' && p.nom && !b.r[p.id]); if (p) b.r[p.id] = q.dataset.j; } garde(); ferme(); rendu(); suivant(); }); }
+}
+const lisible = s => typeof s === 'object' && !Array.isArray(s) ? 'Question et réponse' : Array.isArray(s) ? s.map(lisible).filter(Boolean).slice(1,2).join('') : s[0] === '@' ? V[s.slice(1).split('=')[0]].t + ' (choix)' : s === '&fpr' ? 'Recherches FPR (choix)' : s[0] === '#' ? 'Signatures' : s.replace(/^[^§]*§/,'').replace(/^\*/,'').replace(/\{([a-z.]+)\}/g, (m,k) => '‹' + (AUTO[k]?.l||k) + '›').replace(/\[([^@:\]]+)[^\]]*\]/g, '‹$1›');
+function formules(apres){
+  const e = feuille('Insérer une formule', `<input class="gd" id="q" type="search" placeholder="Rechercher : palpation, renfort, vidéo…"><div id="lf"></div>`);
+  const dess = () => { const q = e.querySelector('#q').value.toLowerCase(); e.querySelector('#lf').innerHTML = F.map(([g,l],i) => { const r = l.map((s,j) => [lisible(s), j]).filter(([t]) => !q || t.toLowerCase().includes(q)); return r.length ? `<h2>${g}</h2><div class="carte">${r.map(([t,j]) => `<button class="lg" data-f="${i}.${j}"><span>${H(t)}</span></button>`).join('')}</div>` : ''; }).join('') || '<p>Aucune formule ne correspond.</p>'; };
+  dess(); e.querySelector('#q').oninput = dess;
+  e.querySelector('#lf').onclick = ev => { const b = ev.target.closest('[data-f]'); if (!b) return; const [i,j] = b.dataset.f.split('.').map(Number), d = D(); note();
+    const nv = [].concat(F[i][1][j]).map(PV.bloc), deja = JSON.stringify(d.blocks) + JSON.stringify(d.fill);
+    nv.forEach(x => { if (x.x) x.x = x.x.replace(/\[([^@:\]]+)([^\]]*)\]/g, (m,l,r) => { let n = 2, c = l; while (deja.includes(`${c}${r}`)) c = `${l} ${n++}`; return `[${c}${r}]`; }); });
+    ajoute(nv, apres); ferme(); };
+}
+function ajoute(nv, apres){ const d = D(); let i = apres ? d.blocks.findIndex(b => b.id === apres) : -1; if (i < 0) { i = d.blocks.findIndex(b => b.k === 's') - 2; if (i < -1 || nv[0].m === 'MENTION' || nv[0].m === 'ANNEXE') i = d.blocks.length - 1; }
+  d.blocks.splice(i+1, 0, ...nv); act = nv[0].id; garde(); rendu(); document.getElementById(act)?.scrollIntoView({block:'center'}); }
+function importe(){
+  const e = feuille('Importer', `<p>Fiche InterPS : à la dernière étape, « Télécharger .txt » ou « Copier ». Vous pouvez aussi ouvrir un fichier de travail ou de réglages Rédac PV (.json).</p><div class="carte"><label class="lg lien" style="cursor:pointer"><span style="flex:1;font-size:16px">Choisir un fichier</span><input type="file" id="fi" accept=".txt,.json,text/plain,application/json" style="position:absolute;opacity:0;inset:0;width:100%"></label></div><h2>Ou coller le rapport</h2><textarea class="gd" id="tx" rows="5" placeholder="RAPPORT D'INTERVENTION – …"></textarea><button class="btn p l" id="ok">Lire la fiche</button>${DEMO ? '' : '<!--'}<h2>Essayer avec une fiche fictive</h2><div class="rg">${[['ps','Police secours'],['ci',"Contrôle d'identité"],['avp','Accident']].map(([k,l]) => `<button class="btn s" data-x="${k}">${l}</button>`).join('')}</div>${DEMO ? '' : '-->'}`);
+  const lire = t => { if (/^\s*\{/.test(t)) { try { const j = JSON.parse(t); if (j.redacpv === 'reglages') { charge({...etat(), R:j.R}); garde(); ferme(); rendu(1); return toast('Réglages importés'); } if (j.redacpv === 'pv' && M[j.d.mod]) { ferme(); L = L.filter(x => x.id !== j.d.id); return ouvre(j.d); } } catch(x){} return toast('Fichier non reconnu'); }
+    const f = PV.lireInterPS(t); if (!f) return toast("Ce texte n'est pas un rapport InterPS"); recap(f); };
+  e.querySelector('#ok').onclick = () => lire(e.querySelector('#tx').value);
+  e.querySelectorAll('[data-x]').forEach(b => b.onclick = () => lire(EX[b.dataset.x]));
+  e.querySelector('#fi').onchange = async ev => { const x = ev.target.files[0]; if (x) lire(await x.text()); };
+}
+function recap(f){
+  const l = [['Date et heure', `${PV.dateF(f.date)} à ${f.debut}`],['Lieu', f.lieu],['Motif', f.infraction],['Équipage', f.equipe||f.indicatif],...f.pers.map(p => [ROLES[p.role], `${p.nom} ${p.pre}`]),['OPJ', f.opjNom && `${f.opjNom}${f.opjH ? ', avisé à ' + f.opjH : ''}`],['Instructions', f.opjInstr]].filter(x => x[1]);
+  const e = feuille('Fiche lue', `<div class="carte">${l.map(([a,b]) => `<div class="lg"><span style="flex:0 0 38%;color:var(--sec);font-size:14px">${H(a)}</span><span>${H(b)}</span></div>`).join('')}</div><h2>Modèle proposé</h2><div class="carte"><label class="lg"><span style="flex:0 0 26%">Modèle</span><select id="md">${Object.keys(M).map(k => `<option value="${k}"${k === f.modele ? ' selected' : ''}>${H(M[k].n)}</option>`).join('')}</select></label></div><p style="margin-top:12px">Ce que la fiche ne dit pas (palpation, menottage, heure d'interpellation…) reste à compléter : rien n'est supposé.</p><button class="btn p l" id="ok">Pré-rédiger le PV</button>`);
+  e.querySelector('#ok').onclick = () => { options(e.querySelector('#md').value, f); };
+}
+function ouvre(d){ L.unshift(d); cur = d.id; vue = 'ed'; sous = 'texte'; act = null; hist = []; garde(); rendu(1); }
+function options(k, f, rapide){
+  const op = M[k].opts; if (!op) { ouvre(PV.dossier(k, R, f)); return ferme(); }
+  const o = PV.defOpt(k);
+  const e = feuille(M[k].n, '<div id="lo"></div><button class="btn p l" id="ok" style="margin-top:14px">Créer le PV</button>');
+  const des = () => { e.querySelector('#lo').innerHTML = op.filter(p => !p.si || p.si(o)).map(p => p.sw ? `<div class="carte" style="margin-top:10px"><label class="lg" style="justify-content:space-between"><span style="flex:1">${p.l}</span><input type="checkbox" class="sw" id="op-${p.k}" data-o="${p.k}"${o[p.k] ? ' checked' : ''}></label></div>` : `<h2>${p.l}</h2><div class="var">${p.v.map(([v,l]) => `<button data-o="${p.k}" data-w="${v}" class="${o[p.k] === v ? 'on' : ''}" aria-pressed="${o[p.k] === v}">${l}</button>`).join('')}</div>`).join(''); };
+  des(); e.querySelector('#lo').onclick = ev => { const b = ev.target.closest('button[data-o]'); if (b) { o[b.dataset.o] = b.dataset.w; des(); } };
+  e.querySelector('#lo').onchange = ev => { o[ev.target.dataset.o] = ev.target.checked; };
+  e.querySelector('#ok').onclick = () => { ferme(); ouvre(PV.dossier(k, R, f, o)); };
+}
+function choixVar(b, suite){ const v = V[b.v]; const f = feuille(v.t, `<div class="carte">${v.o.map((o,j) => `<button class="lg" data-j="${j}"><span>${o[0]}<small>${H(o[2])}</small></span>${b.i === j ? '✓' : ''}</button>`).join('')}</div>`);
+  f.querySelectorAll('[data-j]').forEach(q => q.onclick = () => { note(); b.i = +q.dataset.j; garde(); ferme(); rendu(); if (suite) suivant(); }); }
+async function sort(octets, nom, type){
+  if (NATIF) { try { const j = await (await api('export', {corps:octets, nom, dos:R.dossierExport})).json(); return feuille('Fichier enregistré', `<div class="carte"><div class="lg"><span class="ic">✓</span><span style="overflow-wrap:anywhere">${H(j.chemin)}</span></div></div><div class="rg" style="margin-top:12px"><button class="btn" data-a="dossierPV">Ouvrir le dossier</button><button class="btn p" data-a="ferme">Terminé</button></div>`); } catch(x) { return toast('Enregistrement impossible : ' + x.message); } }
+  const blob = new Blob([octets], {type}), fic = new File([blob], nom, {type});
+  if (/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare?.({files:[fic]})) { try { await navigator.share({files:[fic]}); return ferme(); } catch(x) { if (x.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); ferme();
+}
+/* Envoi par mail : feuille de partage avec l'ODT joint (iPhone, Android), sinon brouillon .eml avec la pièce jointe */
+async function courriel(mode){
+  const d = D(), o = PV.odt(d, R, mode), nom = PV.nomFichier(d, mode), type = 'application/vnd.oasis.opendocument.text', sujet = `PV ${d.meta.num || 'sans numéro'}`;
+  const fic = new File([o], nom, {type});
+  if (navigator.canShare?.({files:[fic]})) { try { await navigator.share({files:[fic], title:sujet}); ferme(); } catch(x) { if (x.name !== 'AbortError') toast('Partage refusé par le téléphone'); } return; }
+  const b64 = t => { let s = ''; t.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/.{76}/g, '$&\r\n'); }, u8 = t => b64(new TextEncoder().encode(t)), L1 = 'redacpv' + Date.now();
+  const eml = ['X-Unsent: 1', 'To: ', `Subject: =?UTF-8?B?${u8(sujet).replace(/\s/g,'')}?=`, 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${L1}"`, '', '--' + L1, 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '', u8('Procès-verbal en pièce jointe.'), '--' + L1, `Content-Type: ${type}; name="${nom}"`, 'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${nom}"`, '', b64(o), `--${L1}--`, ''].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([eml], {type:'message/rfc822'})); a.download = nom.replace('.odt', '.eml'); document.body.append(a); a.click(); a.remove();
+  feuille('Brouillon prêt', `<p>Ouvrez le fichier ${H(a.download)} : votre messagerie affiche un nouveau message avec l'ODT déjà joint.</p><button class="btn p l" data-a="ferme">Compris</button>`);
+}
+function exporte(){
+  const d = D(), n = PV.manques(d, R).length;
+  const e = feuille('Exporter en ODT', `${n ? `<div class="pg"><span><b>${n} point${n > 1 ? 's' : ''} à compléter</b>Ils sortiront entre crochets dans le document</span></div>` : ''}${d.meta.num ? '' : '<p style="margin-top:10px">Le numéro de PV n\'est pas renseigné (onglet Dossier).</p>'}${R.red.nom || R.red.rio ? '' : '<p>Le rédacteur n\'est pas renseigné (Réglages).</p>'}<h2>${NATIF || DEMO ? 'Format' : 'Enregistrer'}</h2><div class="carte"><button class="lg" data-m="pv"><span class="ic">▤</span><span><b>Modèle PV</b><small>En-tête, marge, incipit, pages « Suite PV »</small></span><span class="fl">›</span></button><button class="lg" data-m="texte"><span class="ic">≡</span><span><b>Modèle texte</b><small>Le corps seul, sans marge ni en-tête</small></span><span class="fl">›</span></button><button class="lg" data-m="copie"><span class="ic">⧉</span><span><b>Copier le texte</b><small>À coller dans le logiciel de rédaction</small></span></button>${DEMO ? '' : '<button class="lg" data-a="sauvePV"><span class="ic">⇄</span><span><b>Fichier de travail</b><small>Pour reprendre ce PV sur un autre appareil</small></span></button>'}</div>${NATIF || DEMO ? '' : `<h2>Envoyer l'ODT par mail</h2><div class="rg"><button class="btn" data-mail="pv">Modèle PV</button><button class="btn" data-mail="texte">Modèle texte</button></div><p style="margin-top:8px">Sur téléphone, choisissez Mail dans la feuille de partage. Vérifiez le destinataire : un PV contient des données personnelles.</p>`}`);
+  e.querySelectorAll('[data-mail]').forEach(b => b.onclick = () => courriel(b.dataset.mail));
+  e.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => { const m = b.dataset.m;
+    if (m === 'copie') { try { await navigator.clipboard.writeText(PV.texteBrut(d, R)); toast('Texte copié'); ferme(); } catch(x) { toast('Copie refusée par le navigateur'); } return; }
+    const o = PV.odt(d, R, m), nom = PV.nomFichier(d, m);
+    if (window.claude) { feuille('Fichier prêt', `<div class="carte"><div class="lg"><span class="ic">✓</span><span>${H(nom)}<small>${(o.length/1024).toFixed(1).replace('.',',')} Ko, généré par la maquette</small></span></div></div><p style="margin-top:12px">Claude n'autorise pas le téléchargement des .odt depuis un artefact. Dans la web app et l'app PC, ce bouton enregistre le fichier directement.</p><button class="btn p l" data-a="ferme">Compris</button>`); return; }
+    sort(o, nom, 'application/vnd.oasis.opendocument.text'); });
+}
+
+/* ---------- Actions ---------- */
+const bi = id => D().blocks.findIndex(b => b.id === id);
+const A = {
+  vue:v => { vue = v; act = null; rendu(1); }, sous:v => { sous = v; rendu(1); }, ouvrir:v => { cur = v; vue = 'ed'; hist = []; act = null; garde(); rendu(1); },
+  nouveau:v => options(v, {}), import:importe, export:exporte, annule, ferme, suivant,
+  act:(v,e) => { if (mode === 'edit') return; const b = e.dataset.b; act = act === b ? null : b; rendu(); },
+  remplir:(v,e) => remplir(e.dataset.k, e.dataset.r), variante:(v,e) => { note(); const b = D().blocks[bi(e.dataset.b)]; b.i = b.i === +v ? null : +v; garde(); rendu(); },
+  fpr:(v,e) => { note(); const b = D().blocks[bi(e.dataset.b)]; b.r[e.dataset.p] = v; garde(); rendu(); },
+  edit:(v,e) => { mode = 'edit'; act = e.dataset.b; rendu(); const t = $('#edTxt') || $('#edQ'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); },
+  libre:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i], v0 = V[b.v], n = v0.o[b.i][1].map((x,j) => PV.bloc({k:'t', x, b:!!v0.b, m:j ? '' : v0.m||''})); if (!n.length) return; D().blocks.splice(i, 1, ...n); garde(); mode = 'edit'; act = n[0].id; rendu(); },
+  okEdit:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i], l = $('#edTxt').value.split('\n').map(x => x.trim()).filter(Boolean); b.m = $('#edM').value.trim().toUpperCase(); delete b.rep; mode = null; act = null; if (!l.length) D().blocks.splice(i, 1); else { b.x = l[0]; D().blocks.splice(i+1, 0, ...l.slice(1).map(x => PV.bloc({k:'t', x, b:false, m:''}))); } garde(); rendu(); },
+  okQ:(v,e) => { note(); const i = bi(e.dataset.b), b = D().blocks[i]; b.q = $('#edQ').value.trim().replace(/\s*\n\s*/g,' '); b.r = $('#edRp').value.trim().replace(/\s*\n\s*/g,' '); mode = null; act = null; if (v) { const n = PV.bloc({k:'q', q:'', r:''}); D().blocks.splice(i+1, 0, n); mode = 'edit'; act = n.id; } garde(); rendu(); if (v) { $('#edQ').focus(); document.getElementById(act).scrollIntoView({block:'center'}); } },
+  question:() => { note(); const l = D().blocks, i = l.map(b => b.k).lastIndexOf('q'), n = PV.bloc({k:'q', q:'', r:''}); mode = 'edit'; ajoute([n], i >= 0 ? l[i].id : act); $('#edQ').focus(); },
+  choixVar:(v,e) => choixVar(D().blocks[bi(e.dataset.b)]),
+  dossierPV:() => api('dossier', {corps:' ', dos:R.dossierExport}).catch(e => toast(e.message)),
+  sauveR:() => sort(new TextEncoder().encode(JSON.stringify({redacpv:'reglages', R}, null, 1)), 'Reglages_RedacPV.json', 'application/json'),
+  sauvePV:() => { const d = D(); ferme(); sort(new TextEncoder().encode(JSON.stringify({redacpv:'pv', d})), PV.nomFichier(d, 'pv').replace('.odt', '.json'), 'application/json'); },
+  gras:(v,e) => { const b = D().blocks[bi(e.dataset.b)]; b.x = $('#edTxt').value; b.b = !b.b; garde(); rendu(); },
+  haut:(v,e) => bouge(e.dataset.b, -1), bas:(v,e) => bouge(e.dataset.b, 1), suppr:(v,e) => { note(); D().blocks.splice(bi(e.dataset.b), 1); act = null; garde(); rendu(); toast('Supprimé. « Annuler » pour revenir'); },
+  formules:(v,e) => formules(e.dataset.b), para:() => { note(); const n = PV.bloc({k:'t', x:'', b:false, m:''}); mode = 'edit'; ajoute([n]); $('#edTxt').focus(); },
+  persAdd:v => { note(); if (sous === 'pers') { D().pers.push(PV.pers(v)); garde(); rendu(); } else fPers(v); }, persX:v => { note(); D().pers.splice(v, 1); garde(); rendu(); },
+  eqAdd:() => { D().eq.push({g:'Gardien de la Paix', n:'', r:''}); rendu(); }, eqX:v => { note(); D().eq.splice(v, 1); garde(); rendu(); },
+  reqAdd:() => { R.equipe.push({g:'Gardien de la Paix', n:'', r:''}); rendu(); }, reqX:v => { R.equipe.splice(v, 1); garde(); rendu(); },
+  jeter:() => { const e = feuille('Supprimer ce PV ?', `<p>${H(titre(D()))} sera effacé de cet appareil.</p><div class="rg"><button class="btn" data-a="ferme">Garder</button><button class="btn" id="ok" style="color:var(--rouge)">Supprimer</button></div>`); e.querySelector('#ok').onclick = () => { L = L.filter(d => d.id !== cur); cur = L[0]?.id||null; vue = 'pv'; garde(); ferme(); rendu(1); }; },
+  raz:() => { demo(); garde(); rendu(1); toast("Maquette d'origine rétablie"); }
+};
+function bouge(id, s){ const b = D().blocks, i = bi(id), j = i + s; if (j < 0 || j >= b.length) return; note(); delete b[i].rep; [b[i], b[j]] = [b[j], b[i]]; garde(); rendu(); }
+document.addEventListener('click', ev => { const e = ev.target.closest('[data-a]'); if (!e || (ev.target.closest('textarea,input,select,label') && e.dataset.a === 'act')) return; A[e.dataset.a]?.(e.dataset.v, e); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') ferme(); });
+document.addEventListener('input', ev => { const k = ev.target.dataset.in; if (!k) return; const [o, p] = k.split(':'), t = ev.target; set(o === 'R' ? R : D(), p, t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value); const r = document.getElementById('rv-' + p); if (r) r.textContent = t.value; garde(); if (t.tagName === 'SELECT' || p === 'mOn') rendu(); else leger(); });
+
+/* ---------- Version affichée ---------- */
+function version(v){ const w = innerWidth, large = w > 700; root.classList.remove('pc','tel','large','zoom','seul'); root.classList.add(v); if (DEMO && v === 'tel' && large) root.classList.add('large');
+  const c = $('.app'), k = $('#cadre'); c.style.width = c.style.zoom = c.style.height = k.style.height = '';
+  if (v === 'pc') { const b = document.body.clientWidth, z = Math.max(.6, Math.min(1, b/1180)); if (z < 1) { root.classList.add('zoom'); c.style.width = '1180px'; c.style.zoom = z; c.style.height = Math.max(760, (innerHeight - 70)/z) + 'px'; } else c.style.height = Math.max(480, innerHeight - (DEMO ? 62 : 0)) + 'px'; }
+  if (DEMO) { $('#bTel').className = v === 'tel' ? 'on' : ''; $('#bPc').className = v === 'pc' ? 'on' : ''; } ver = v; rendu(); }
+const auto = () => innerWidth > (DEMO ? 1000 : 900) || NATIF ? 'pc' : 'tel';
+let ver = auto();
+if (DEMO) $('#bTel').onclick = () => version('tel'); if (DEMO) $('#bPc').onclick = () => { if (vue === 'pv' || vue === 'ap') vue = 'ed'; version('pc'); };
+let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; version(DEMO ? ver : auto()); } else if (ver === 'pc') version('pc'); });
+function demo(){ R = PV.reglagesDemo(); const d = PV.dossier('interp', R, PV.lireInterPS(EX.ps)); d.meta.num = '2026/000123'; L = [d]; cur = d.id; vue = 'pv'; sous = 'texte'; hist = []; act = null; }
+async function demarre(s){ let ok = charge(s);
+  if (!ok && NATIF) { try { ok = charge(await (await api('etat')).json()); } catch(e) { document.body.insertAdjacentHTML('beforeend', '<div class="toast">Lecture des PV enregistrés impossible</div>'); } const vie = new EventSource('/api/vie?cle=' + NATIF.cle); window.__vie = vie; }
+  else if (!ok) try { ok = charge(JSON.parse(localStorage.getItem(KEY))); } catch(e){}
+  if (!ok && DEMO) demo(); if (!DEMO && !NATIF) navigator.storage?.persist?.(); version(ver); }
+if (DEMO) { window.claude?.hot?.snapshot?.(etat); window.claude?.hot?.ready ? window.claude.hot.ready(demarre) : demarre(window.claude?.hot?.data); }
+else { demarre(); if (!NATIF && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {}); }
+window.__pv = {etat, D};
+}
+</script>
+</body></html>
